@@ -1,0 +1,5 @@
+﻿Dataset,Source file,Rows used,Features,Per-class target,Per-class used
+CIDDS-001,cidds-001-openstack.parquet,"17,548",11,"10,000","8,774 (target not met)"
+NF-CSE-CIC-IDS2018,NF-CSE-CIC-IDS2018.parquet,"50,000",10,"25,000","25,000"
+NF-ToN-IoT,NF-ToN-IoT.parquet,"30,000",10,"15,000","15,000"
+UNSW-NB15,UNSW_NB15_training-set.parquet,"20,000",31,"10,000","10,000"

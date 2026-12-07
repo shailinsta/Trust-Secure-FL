@@ -1,0 +1,13 @@
+﻿Parameter,Value
+Clients (clean / Byzantine runs),6 / 10
+Communication rounds; local epochs per round,10; 5
+Optimizer; learning rate; batch size,Adam; 0.001; 32
+Model,"input → 128 → 64 → 1 MLP, ReLU, dropout 0.2, BCE-with-logits loss"
+Test split; client validation split,20 % (stratified); 20 % of each client's data (stratified)
+Decision threshold for predictions,0.5 on the sigmoid output
+"Trust coefficients α, β, γ; risk coefficients λ₁, λ₂, λ₃",1/3 each; 1/3 each
+Adaptive threshold sensitivity κ,"0.5 (T_adapt = μ_S − κ·σ_S, population σ)"
+Poisoning scale s (additive attack),1.0 (noise norm ≈ global-model norm)
+DP clip norm C; noise multipliers z; δ,"1.0; {0.5, 1.0}; 10⁻⁵"
+FGSM perturbation ε,0.05
+Seeds,"11, 22, 33, 44, 55"

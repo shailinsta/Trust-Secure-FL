@@ -1,0 +1,8 @@
+﻿Study,Datasets,FL,Privacy,Trust eval.,Key limitation
+FedPrIDS [36],"CICIDS2017, UNSW-NB15",Yes,Yes,No,Limited trust-aware aggregation
+Ensemble DNN [21],Bot-IoT,No,No,No,Centralized architecture
+SecureTrust-FL [9],"CICIDS2017, UNSW-NB15, BoT-IoT",Yes,DP + ledger,Yes (blockchain),Higher complexity; ledger overhead
+FLZT-IDS [10],"CICIDS2017, Edge-IIoTset",Yes,SALDP,Yes (dynamic filter),Primarily IoT focus; limited adaptive threshold formalization
+FedMamba-IoMT [12],"Edge-IIoTset, CICIoMT2024",Yes,DP-SGD,Byzantine-resilient,Medical IoT domain
+Trust-aware Smart-City FL [25],"CICIDS2017, CSE-CIC-IDS2018",Yes,Optional,Yes (temporal),No multi-factor performance+consistency+risk formalization
+TrustSec-FL (this work),"CIDDS-001, NF-CSE-CIC-IDS2018, NF-ToN-IoT, UNSW-NB15",Yes,"Optional DP mode (inconclusive, Section 5.6)",Yes (multi-factor + adaptive),Binary labels; IID partitions; modest client scale; flow-level public datasets only; no physical sensor testbed

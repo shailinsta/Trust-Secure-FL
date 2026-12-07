@@ -1,0 +1,13 @@
+{
+  "title": "TrustSec-FL: Adaptive Multi-Factor Zero-Trust Aggregation for Robust Federated Intrusion Detection under Adversarial Client Conditions",
+  "upload_type": "software",
+  "description": "<p>Reference implementation, experiment logs, figures and result tables for TrustSec-FL, a lightweight zero-trust aggregation rule for federated intrusion detection. Each client update is scored from local validation accuracy, F1-score and a composite risk term (cosine distance, loss variance, divergence from the coordinate-wise median); updates below an adaptive threshold (mean minus 0.5 standard deviations of the round's scores) receive zero weight. TrustSec-FL is compared with FedAvg on CIDDS-001, NF-CSE-CIC-IDS2018, NF-ToN-IoT and UNSW-NB15 (390 trials, five seeds), including label-flip and additive-noise poisoning, ablation, differential-privacy noise, FGSM and zero-shot cross-dataset transfer. The public datasets are not redistributed and must be obtained from their original sources.</p>",
+  "version": "1.0.0",
+  "language": "eng",
+  "access_right": "open",
+  "creators": [
+    {"name": "Alshammari, Naif S.", "affiliation": "Department of Computer Science, College of Computer and Information Sciences, Majmaah University, Al Majmaah 11952, Saudi Arabia"},
+    {"name": "Mishra, Shailendra", "affiliation": "Department of Computer Engineering, College of Computer and Information Sciences, Majmaah University, Al Majmaah 11952, Saudi Arabia"}
+  ],
+  "keywords": ["Federated Learning", "Zero Trust", "Sensor Networks", "Internet of Things", "AI-Enabled Sensing", "Intrusion Detection System", "Byzantine Robustness", "Data Poisoning", "Trust-Aware Aggregation"]
+}

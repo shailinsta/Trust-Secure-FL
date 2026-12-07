@@ -1,0 +1,7 @@
+﻿Experiment,Methods,Settings,Clients,Trials
+Clean,"FedAvg, TrustSec-FL",no attackers,6,10
+Byzantine,"FedAvg, TrustSec-FL","label flip, additive; p = 10, 20, 30 %",10,60
+Ablation,TrustSec-FL,"no cosine, no divergence, no loss variance (clean)",6,15
+Differential privacy,TrustSec-FL (uniform clipped averaging),"noise multiplier 0.5, 1.0 (clean)",6,10
+Total per dataset,,,,95
+Cross-dataset (all datasets),TrustSec-FL,NF-ToN-IoT → NF-CSE-CIC-IDS2018 and reverse,6,10

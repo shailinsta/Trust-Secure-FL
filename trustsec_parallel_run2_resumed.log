@@ -1,0 +1,262 @@
+nohup: ignoring input
+==============================================================================
+TRUSTSEC-FL GPU ENVIRONMENT
+PyTorch: 2.11.0+cu130 | CUDA build: 13.0
+Device: cuda:0
+GPU: NVIDIA GB10 | memory: 130.66 GB
+BF16 supported: True
+==============================================================================
+Byzantine runs use N=10; malicious counts for 10/20/30% are [1, 2, 3], actual fractions [0.1, 0.2, 0.3].
+WARNING: cidds-001-openstack.parquet: only 8,774 examples in the minority class; target is 10,000 per class. Using all 8,774 minority rows (balanced total 17,548); report this in the manuscript.
+DATASET CIDDS-001: X=(17548, 11); attack_rate=0.5000; SHA256=1687191fd35698d7...; features=11
+DATASET NF-CSE-CIC-IDS2018: X=(50000, 10); attack_rate=0.5000; SHA256=3f698d6f8c1673af...; features=10
+DATASET NF-ToN-IoT: X=(30000, 10); attack_rate=0.5000; SHA256=6b98ba3619fa66f8...; features=10
+DATASET UNSW-NB15: X=(20000, 31); attack_rate=0.5000; SHA256=f6989e65032e7577...; features=31
+[cross-dataset] Skipping CIDDS-001 → NF-CSE-CIC-IDS2018: feature dim mismatch (11 vs 10)
+[cross-dataset] Skipping CIDDS-001 → NF-ToN-IoT: feature dim mismatch (11 vs 10)
+[cross-dataset] Skipping CIDDS-001 → UNSW-NB15: feature dim mismatch (11 vs 31)
+[cross-dataset] Skipping NF-CSE-CIC-IDS2018 → CIDDS-001: feature dim mismatch (10 vs 11)
+[cross-dataset] Skipping NF-CSE-CIC-IDS2018 → UNSW-NB15: feature dim mismatch (10 vs 31)
+[cross-dataset] Skipping NF-ToN-IoT → CIDDS-001: feature dim mismatch (10 vs 11)
+[cross-dataset] Skipping NF-ToN-IoT → UNSW-NB15: feature dim mismatch (10 vs 31)
+[cross-dataset] Skipping UNSW-NB15 → CIDDS-001: feature dim mismatch (31 vs 11)
+[cross-dataset] Skipping UNSW-NB15 → NF-CSE-CIC-IDS2018: feature dim mismatch (31 vs 10)
+[cross-dataset] Skipping UNSW-NB15 → NF-ToN-IoT: feature dim mismatch (31 vs 10)
+
+PLAN: 390 trials in total; node 1/1 owns 390; 285 already done (resumed); 105 to run with 8 parallel worker(s) [20 CPU cores, 2 thread(s)/worker].
+Per-trial round logs: trustsec_results_parallel/logs/worker_<pid>.log
+[   1/105] NF-CSE-CIC-IDS2018 byzantine fedavg   label_flip p=0.10 full             dp=0.0                      seed=22  F1=0.7701 (137s)  | elapsed 2m19s  ~ETA 4h02m
+[   2/105] NF-CSE-CIC-IDS2018 byzantine fedavg   label_flip p=0.10 full             dp=0.0                      seed=33  F1=0.8860 (137s)  | elapsed 2m20s  ~ETA 2h00m
+[   3/105] NF-CSE-CIC-IDS2018 byzantine trustsec label_flip p=0.10 full             dp=0.0                      seed=22  F1=0.8778 (138s)  | elapsed 2m20s  ~ETA 1h19m
+[   4/105] NF-CSE-CIC-IDS2018 byzantine trustsec label_flip p=0.10 full             dp=0.0                      seed=11  F1=0.8156 (138s)  | elapsed 2m20s  ~ETA 59m02s
+[   5/105] NF-CSE-CIC-IDS2018 byzantine fedavg   label_flip p=0.10 full             dp=0.0                      seed=11  F1=0.6371 (138s)  | elapsed 2m20s  ~ETA 46m55s
+[   6/105] NF-CSE-CIC-IDS2018 byzantine trustsec label_flip p=0.10 full             dp=0.0                      seed=33  F1=0.8835 (139s)  | elapsed 2m21s  ~ETA 38m53s
+[   7/105] NF-CSE-CIC-IDS2018 byzantine fedavg   label_flip p=0.10 full             dp=0.0                      seed=44  F1=0.8796 (139s)  | elapsed 2m21s  ~ETA 33m02s
+[   8/105] NF-CSE-CIC-IDS2018 byzantine trustsec label_flip p=0.10 full             dp=0.0                      seed=44  F1=0.8793 (139s)  | elapsed 2m22s  ~ETA 28m44s
+[   9/105] NF-CSE-CIC-IDS2018 byzantine fedavg   label_flip p=0.10 full             dp=0.0                      seed=55  F1=0.7949 (134s)  | elapsed 4m34s  ~ETA 48m43s
+[  10/105] NF-CSE-CIC-IDS2018 byzantine trustsec label_flip p=0.20 full             dp=0.0                      seed=22  F1=0.8487 (135s)  | elapsed 4m36s  ~ETA 43m46s
+[  11/105] NF-CSE-CIC-IDS2018 byzantine trustsec label_flip p=0.10 full             dp=0.0                      seed=55  F1=0.8222 (138s)  | elapsed 4m37s  ~ETA 39m34s
+[  12/105] NF-CSE-CIC-IDS2018 byzantine fedavg   label_flip p=0.20 full             dp=0.0                      seed=11  F1=0.7857 (138s)  | elapsed 4m37s  ~ETA 35m53s
+[  13/105] NF-CSE-CIC-IDS2018 byzantine trustsec label_flip p=0.20 full             dp=0.0                      seed=11  F1=0.8354 (138s)  | elapsed 4m38s  ~ETA 32m48s
+[  14/105] NF-CSE-CIC-IDS2018 byzantine fedavg   label_flip p=0.20 full             dp=0.0                      seed=22  F1=0.7131 (138s)  | elapsed 4m38s  ~ETA 30m12s
+[  15/105] NF-CSE-CIC-IDS2018 byzantine fedavg   label_flip p=0.20 full             dp=0.0                      seed=33  F1=0.6556 (138s)  | elapsed 4m39s  ~ETA 27m57s
+[  16/105] NF-CSE-CIC-IDS2018 byzantine trustsec label_flip p=0.20 full             dp=0.0                      seed=33  F1=0.8877 (139s)  | elapsed 4m40s  ~ETA 26m02s
+[  17/105] NF-CSE-CIC-IDS2018 byzantine fedavg   label_flip p=0.30 full             dp=0.0                      seed=11  F1=0.7258 (134s)  | elapsed 6m52s  ~ETA 35m35s
+[  18/105] NF-CSE-CIC-IDS2018 byzantine fedavg   label_flip p=0.20 full             dp=0.0                      seed=44  F1=0.8811 (139s)  | elapsed 6m53s  ~ETA 33m18s
+[  19/105] NF-CSE-CIC-IDS2018 byzantine trustsec label_flip p=0.20 full             dp=0.0                      seed=55  F1=0.7896 (136s)  | elapsed 6m54s  ~ETA 31m15s
+[  20/105] NF-CSE-CIC-IDS2018 byzantine fedavg   label_flip p=0.20 full             dp=0.0                      seed=55  F1=0.8785 (137s)  | elapsed 6m54s  ~ETA 29m22s
+[  21/105] NF-CSE-CIC-IDS2018 byzantine trustsec label_flip p=0.20 full             dp=0.0                      seed=44  F1=0.8145 (139s)  | elapsed 6m55s  ~ETA 27m40s
+[  22/105] NF-CSE-CIC-IDS2018 byzantine trustsec label_flip p=0.30 full             dp=0.0                      seed=11  F1=0.8799 (137s)  | elapsed 6m55s  ~ETA 26m06s
+[  23/105] NF-CSE-CIC-IDS2018 byzantine fedavg   label_flip p=0.30 full             dp=0.0                      seed=22  F1=0.8737 (137s)  | elapsed 6m56s  ~ETA 24m44s
+[  24/105] NF-CSE-CIC-IDS2018 byzantine trustsec label_flip p=0.30 full             dp=0.0                      seed=22  F1=0.8764 (137s)  | elapsed 6m58s  ~ETA 23m31s
+[  25/105] NF-CSE-CIC-IDS2018 byzantine fedavg   label_flip p=0.30 full             dp=0.0                      seed=33  F1=0.8603 (135s)  | elapsed 9m07s  ~ETA 29m10s
+[  26/105] NF-CSE-CIC-IDS2018 byzantine trustsec label_flip p=0.30 full             dp=0.0                      seed=44  F1=0.8764 (134s)  | elapsed 9m08s  ~ETA 27m47s
+[  27/105] NF-CSE-CIC-IDS2018 byzantine fedavg   label_flip p=0.30 full             dp=0.0                      seed=55  F1=0.6353 (135s)  | elapsed 9m09s  ~ETA 26m28s
+[  28/105] NF-CSE-CIC-IDS2018 byzantine fedavg   label_flip p=0.30 full             dp=0.0                      seed=44  F1=0.8810 (138s)  | elapsed 9m12s  ~ETA 25m18s
+[  29/105] NF-CSE-CIC-IDS2018 byzantine trustsec label_flip p=0.30 full             dp=0.0                      seed=55  F1=0.8772 (137s)  | elapsed 9m12s  ~ETA 24m08s
+[  30/105] NF-CSE-CIC-IDS2018 byzantine trustsec label_flip p=0.30 full             dp=0.0                      seed=33  F1=0.8812 (140s)  | elapsed 9m13s  ~ETA 23m03s
+[  31/105] NF-CSE-CIC-IDS2018 byzantine fedavg   additive   p=0.10 full             dp=0.0                      seed=11  F1=0.0000 (138s)  | elapsed 9m14s  ~ETA 22m03s
+[  32/105] NF-CSE-CIC-IDS2018 byzantine trustsec additive   p=0.10 full             dp=0.0                      seed=11  F1=0.7752 (139s)  | elapsed 9m17s  ~ETA 21m11s
+[  33/105] NF-CSE-CIC-IDS2018 byzantine fedavg   additive   p=0.10 full             dp=0.0                      seed=22  F1=0.8745 (136s)  | elapsed 11m23s  ~ETA 24m50s
+[  34/105] NF-CSE-CIC-IDS2018 byzantine trustsec additive   p=0.10 full             dp=0.0                      seed=22  F1=0.8733 (136s)  | elapsed 11m24s  ~ETA 23m49s
+[  35/105] NF-CSE-CIC-IDS2018 byzantine trustsec additive   p=0.10 full             dp=0.0                      seed=44  F1=0.6914 (133s)  | elapsed 11m26s  ~ETA 22m53s
+[  36/105] NF-CSE-CIC-IDS2018 byzantine fedavg   additive   p=0.10 full             dp=0.0                      seed=33  F1=0.8799 (137s)  | elapsed 11m27s  ~ETA 21m57s
+[  37/105] NF-CSE-CIC-IDS2018 byzantine fedavg   additive   p=0.10 full             dp=0.0                      seed=44  F1=0.0008 (136s)  | elapsed 11m28s  ~ETA 21m04s
+[  38/105] NF-CSE-CIC-IDS2018 byzantine trustsec additive   p=0.10 full             dp=0.0                      seed=33  F1=0.8770 (137s)  | elapsed 11m29s  ~ETA 20m15s
+[  39/105] NF-CSE-CIC-IDS2018 byzantine fedavg   additive   p=0.10 full             dp=0.0                      seed=55  F1=0.6496 (138s)  | elapsed 11m32s  ~ETA 19m32s
+[  40/105] NF-CSE-CIC-IDS2018 byzantine trustsec additive   p=0.10 full             dp=0.0                      seed=55  F1=0.8715 (138s)  | elapsed 11m35s  ~ETA 18m50s
+[  41/105] NF-CSE-CIC-IDS2018 byzantine trustsec additive   p=0.20 full             dp=0.0                      seed=11  F1=0.6367 (136s)  | elapsed 13m39s  ~ETA 21m19s
+[  42/105] NF-CSE-CIC-IDS2018 byzantine fedavg   additive   p=0.20 full             dp=0.0                      seed=22  F1=0.6452 (137s)  | elapsed 13m43s  ~ETA 20m35s
+[  43/105] NF-CSE-CIC-IDS2018 byzantine trustsec additive   p=0.20 full             dp=0.0                      seed=22  F1=0.8775 (137s)  | elapsed 13m44s  ~ETA 19m48s
+[  44/105] NF-CSE-CIC-IDS2018 byzantine fedavg   additive   p=0.20 full             dp=0.0                      seed=11  F1=0.8736 (141s)  | elapsed 13m44s  ~ETA 19m03s
+[  45/105] NF-CSE-CIC-IDS2018 byzantine fedavg   additive   p=0.20 full             dp=0.0                      seed=33  F1=0.0000 (136s)  | elapsed 13m44s  ~ETA 18m19s
+[  46/105] NF-CSE-CIC-IDS2018 byzantine trustsec additive   p=0.20 full             dp=0.0                      seed=33  F1=0.8763 (137s)  | elapsed 13m46s  ~ETA 17m39s
+[  47/105] NF-CSE-CIC-IDS2018 byzantine fedavg   additive   p=0.20 full             dp=0.0                      seed=44  F1=0.0000 (136s)  | elapsed 13m48s  ~ETA 17m02s
+[  48/105] NF-CSE-CIC-IDS2018 byzantine trustsec additive   p=0.20 full             dp=0.0                      seed=44  F1=0.8788 (135s)  | elapsed 13m51s  ~ETA 16m26s
+[  49/105] NF-CSE-CIC-IDS2018 byzantine fedavg   additive   p=0.20 full             dp=0.0                      seed=55  F1=0.0000 (136s)  | elapsed 15m56s  ~ETA 18m12s
+[  50/105] NF-CSE-CIC-IDS2018 byzantine trustsec additive   p=0.20 full             dp=0.0                      seed=55  F1=0.8801 (137s)  | elapsed 16m00s  ~ETA 17m36s
+[  51/105] NF-CSE-CIC-IDS2018 byzantine fedavg   additive   p=0.30 full             dp=0.0                      seed=22  F1=0.3109 (136s)  | elapsed 16m00s  ~ETA 16m56s
+[  52/105] NF-CSE-CIC-IDS2018 byzantine fedavg   additive   p=0.30 full             dp=0.0                      seed=11  F1=0.2870 (137s)  | elapsed 16m00s  ~ETA 16m19s
+[  53/105] NF-CSE-CIC-IDS2018 byzantine trustsec additive   p=0.30 full             dp=0.0                      seed=11  F1=0.8800 (138s)  | elapsed 16m02s  ~ETA 15m44s
+[  54/105] NF-CSE-CIC-IDS2018 byzantine trustsec additive   p=0.30 full             dp=0.0                      seed=22  F1=0.8682 (139s)  | elapsed 16m04s  ~ETA 15m11s
+[  55/105] NF-CSE-CIC-IDS2018 byzantine trustsec additive   p=0.30 full             dp=0.0                      seed=33  F1=0.8782 (135s)  | elapsed 16m05s  ~ETA 14m38s
+[  56/105] NF-CSE-CIC-IDS2018 byzantine fedavg   additive   p=0.30 full             dp=0.0                      seed=33  F1=0.4908 (138s)  | elapsed 16m06s  ~ETA 14m05s
+[  57/105] NF-CSE-CIC-IDS2018 byzantine fedavg   additive   p=0.30 full             dp=0.0                      seed=44  F1=0.0945 (135s)  | elapsed 18m11s  ~ETA 15m19s
+[  58/105] NF-CSE-CIC-IDS2018 byzantine fedavg   additive   p=0.30 full             dp=0.0                      seed=55  F1=0.0000 (135s)  | elapsed 18m15s  ~ETA 14m47s
+[  59/105] NF-CSE-CIC-IDS2018 byzantine trustsec additive   p=0.30 full             dp=0.0                      seed=55  F1=0.8715 (137s)  | elapsed 18m17s  ~ETA 14m15s
+[  60/105] NF-CSE-CIC-IDS2018 byzantine trustsec additive   p=0.30 full             dp=0.0                      seed=44  F1=0.8795 (138s)  | elapsed 18m17s  ~ETA 13m43s
+[  61/105] NF-CSE-CIC-IDS2018 clean     fedavg   none       p=0.00 full             dp=0.0                      seed=22  F1=0.8792 (134s)  | elapsed 18m20s  ~ETA 13m13s
+[  62/105] NF-CSE-CIC-IDS2018 clean     fedavg   none       p=0.00 full             dp=0.0                      seed=11  F1=0.8810 (139s)  | elapsed 18m21s  ~ETA 12m44s
+[  63/105] NF-CSE-CIC-IDS2018 clean     trustsec none       p=0.00 full             dp=0.0                      seed=11  F1=0.8819 (141s)  | elapsed 18m25s  ~ETA 12m16s
+[  64/105] NF-CSE-CIC-IDS2018 clean     trustsec none       p=0.00 full             dp=0.0                      seed=22  F1=0.8778 (140s)  | elapsed 18m26s  ~ETA 11m49s
+[  65/105] NF-CSE-CIC-IDS2018 clean     fedavg   none       p=0.00 full             dp=0.0                      seed=33  F1=0.8870 (137s)  | elapsed 20m28s  ~ETA 12m36s
+[  66/105] NF-CSE-CIC-IDS2018 clean     trustsec none       p=0.00 full             dp=0.0                      seed=33  F1=0.8870 (135s)  | elapsed 20m30s  ~ETA 12m07s
+[  67/105] NF-CSE-CIC-IDS2018 clean     fedavg   none       p=0.00 full             dp=0.0                      seed=55  F1=0.8805 (136s)  | elapsed 20m36s  ~ETA 11m41s
+[  68/105] NF-CSE-CIC-IDS2018 clean     trustsec none       p=0.00 full             dp=0.0                      seed=44  F1=0.8810 (140s)  | elapsed 20m37s  ~ETA 11m13s
+[  69/105] NF-CSE-CIC-IDS2018 clean     fedavg   none       p=0.00 full             dp=0.0                      seed=44  F1=0.8809 (140s)  | elapsed 20m38s  ~ETA 10m45s
+[  70/105] NF-CSE-CIC-IDS2018 clean     trustsec none       p=0.00 full             dp=0.0                      seed=55  F1=0.8802 (137s)  | elapsed 20m38s  ~ETA 10m19s
+[  71/105] NF-CSE-CIC-IDS2018 ablation  trustsec none       p=0.00 no_cosine        dp=0.0                      seed=22  F1=0.8756 (138s)  | elapsed 20m44s  ~ETA 9m56s
+[  72/105] NF-CSE-CIC-IDS2018 ablation  trustsec none       p=0.00 no_cosine        dp=0.0                      seed=11  F1=0.8806 (143s)  | elapsed 20m47s  ~ETA 9m31s
+[  73/105] NF-CSE-CIC-IDS2018 ablation  trustsec none       p=0.00 no_cosine        dp=0.0                      seed=33  F1=0.6448 (137s)  | elapsed 22m45s  ~ETA 9m58s
+[  74/105] NF-CSE-CIC-IDS2018 ablation  trustsec none       p=0.00 no_cosine        dp=0.0                      seed=44  F1=0.8800 (137s)  | elapsed 22m47s  ~ETA 9m32s
+[  75/105] NF-CSE-CIC-IDS2018 ablation  trustsec none       p=0.00 no_cosine        dp=0.0                      seed=55  F1=0.8825 (138s)  | elapsed 22m54s  ~ETA 9m09s
+[  76/105] NF-CSE-CIC-IDS2018 ablation  trustsec none       p=0.00 no_divergence    dp=0.0                      seed=33  F1=0.8862 (138s)  | elapsed 22m56s  ~ETA 8m45s
+[  77/105] NF-CSE-CIC-IDS2018 ablation  trustsec none       p=0.00 no_divergence    dp=0.0                      seed=11  F1=0.8807 (139s)  | elapsed 22m56s  ~ETA 8m20s
+[  78/105] NF-CSE-CIC-IDS2018 ablation  trustsec none       p=0.00 no_divergence    dp=0.0                      seed=22  F1=0.8777 (139s)  | elapsed 22m57s  ~ETA 7m56s
+[  79/105] NF-CSE-CIC-IDS2018 ablation  trustsec none       p=0.00 no_divergence    dp=0.0                      seed=44  F1=0.8810 (136s)  | elapsed 23m00s  ~ETA 7m34s
+[  80/105] NF-CSE-CIC-IDS2018 ablation  trustsec none       p=0.00 no_divergence    dp=0.0                      seed=55  F1=0.8199 (140s)  | elapsed 23m08s  ~ETA 7m13s
+[  81/105] NF-CSE-CIC-IDS2018 ablation  trustsec none       p=0.00 no_loss_variance dp=0.0                      seed=11  F1=0.8811 (135s)  | elapsed 25m00s  ~ETA 7m24s
+[  82/105] NF-CSE-CIC-IDS2018 ablation  trustsec none       p=0.00 no_loss_variance dp=0.0                      seed=22  F1=0.8775 (139s)  | elapsed 25m06s  ~ETA 7m02s
+[  83/105] NF-CSE-CIC-IDS2018 ablation  trustsec none       p=0.00 no_loss_variance dp=0.0                      seed=33  F1=0.8865 (139s)  | elapsed 25m13s  ~ETA 6m41s
+[  84/105] NF-CSE-CIC-IDS2018 ablation  trustsec none       p=0.00 no_loss_variance dp=0.0                      seed=55  F1=0.8800 (137s)  | elapsed 25m14s  ~ETA 6m18s
+[  85/105] NF-CSE-CIC-IDS2018 dp        trustsec none       p=0.00 full             dp=0.5                      seed=11  F1=0.3363 (138s)  | elapsed 25m15s  ~ETA 5m56s
+[  86/105] NF-CSE-CIC-IDS2018 dp        trustsec none       p=0.00 full             dp=0.5                      seed=22  F1=0.8277 (135s)  | elapsed 25m15s  ~ETA 5m34s
+[  87/105] NF-CSE-CIC-IDS2018 ablation  trustsec none       p=0.00 no_loss_variance dp=0.0                      seed=44  F1=0.8810 (140s)  | elapsed 25m16s  ~ETA 5m13s
+[  88/105] NF-CSE-CIC-IDS2018 dp        trustsec none       p=0.00 full             dp=0.5                      seed=33  F1=0.2636 (140s)  | elapsed 25m28s  ~ETA 4m55s
+[  89/105] NF-CSE-CIC-IDS2018 dp        trustsec none       p=0.00 full             dp=0.5                      seed=44  F1=0.8678 (136s)  | elapsed 27m16s  ~ETA 4m54s
+[  90/105] NF-CSE-CIC-IDS2018 dp        trustsec none       p=0.00 full             dp=0.5                      seed=55  F1=0.8366 (139s)  | elapsed 27m25s  ~ETA 4m34s
+[  91/105] NF-CSE-CIC-IDS2018 dp        trustsec none       p=0.00 full             dp=1.0                      seed=11  F1=0.6803 (137s)  | elapsed 27m30s  ~ETA 4m13s
+[  92/105] NF-CSE-CIC-IDS2018 dp        trustsec none       p=0.00 full             dp=1.0                      seed=55  F1=0.8366 (135s)  | elapsed 27m31s  ~ETA 3m53s
+[  93/105] NF-CSE-CIC-IDS2018 dp        trustsec none       p=0.00 full             dp=1.0                      seed=44  F1=0.6787 (136s)  | elapsed 27m31s  ~ETA 3m33s
+[  94/105] NF-CSE-CIC-IDS2018 dp        trustsec none       p=0.00 full             dp=1.0                      seed=33  F1=0.3136 (136s)  | elapsed 27m31s  ~ETA 3m13s
+[  95/105] NF-CSE-CIC-IDS2018 dp        trustsec none       p=0.00 full             dp=1.0                      seed=22  F1=0.0111 (141s)  | elapsed 27m35s  ~ETA 2m54s
+[  96/105] NF-CSE-CIC-IDS2018 cross     trustsec none       p=0.00 full             dp=0.0 →NF-ToN-IoT          seed=11  F1=0.1837 (139s)  | elapsed 27m47s  ~ETA 2m36s
+[  97/105] NF-ToN-IoT         cross     trustsec none       p=0.00 full             dp=0.0 →NF-CSE-CIC-IDS2018  seed=22  F1=0.7780 (80s)  | elapsed 28m51s  ~ETA 2m22s
+[  98/105] NF-ToN-IoT         cross     trustsec none       p=0.00 full             dp=0.0 →NF-CSE-CIC-IDS2018  seed=11  F1=0.8655 (82s)  | elapsed 28m53s  ~ETA 2m03s
+[  99/105] NF-ToN-IoT         cross     trustsec none       p=0.00 full             dp=0.0 →NF-CSE-CIC-IDS2018  seed=33  F1=0.8735 (82s)  | elapsed 28m57s  ~ETA 1m45s
+[ 100/105] NF-ToN-IoT         cross     trustsec none       p=0.00 full             dp=0.0 →NF-CSE-CIC-IDS2018  seed=44  F1=0.8707 (81s)  | elapsed 29m08s  ~ETA 1m27s
+[ 101/105] NF-CSE-CIC-IDS2018 cross     trustsec none       p=0.00 full             dp=0.0 →NF-ToN-IoT          seed=22  F1=0.2176 (128s)  | elapsed 29m24s  ~ETA 1m09s
+[ 102/105] NF-CSE-CIC-IDS2018 cross     trustsec none       p=0.00 full             dp=0.0 →NF-ToN-IoT          seed=33  F1=0.2527 (128s)  | elapsed 29m33s  ~ETA 0m52s
+[ 103/105] NF-CSE-CIC-IDS2018 cross     trustsec none       p=0.00 full             dp=0.0 →NF-ToN-IoT          seed=55  F1=0.0099 (128s)  | elapsed 29m38s  ~ETA 0m34s
+[ 104/105] NF-CSE-CIC-IDS2018 cross     trustsec none       p=0.00 full             dp=0.0 →NF-ToN-IoT          seed=44  F1=0.2135 (128s)  | elapsed 29m38s  ~ETA 0m17s
+[ 105/105] NF-ToN-IoT         cross     trustsec none       p=0.00 full             dp=0.0 →NF-CSE-CIC-IDS2018  seed=55  F1=0.8745 (71s)  | elapsed 30m02s  ~ETA 0m00s
+
+Node finished 105/105 trials in 30m04s.
+
+MERGING 390 trial results (sum of trial times 8h52m).
+Paired seed significance (TrustSec-FL vs FedAvg):
+               Dataset      Attack  RequestedMaliciousFraction Ablation  DPSigma  N_paired_seeds  FedAvg_F1_mean  TrustSec_F1_mean  Mean_paired_delta  Wilcoxon_stat  p_value
+0            CIDDS-001    additive                         0.1     full      0.0               5        0.737759          0.808443           0.070684            1.0   0.1250
+1            CIDDS-001    additive                         0.2     full      0.0               5        0.751618          0.812181           0.060563            3.0   0.3125
+2            CIDDS-001    additive                         0.3     full      0.0               5        0.755280          0.787629           0.032349            4.0   0.4375
+3            CIDDS-001  label_flip                         0.1     full      0.0               5        0.773364          0.807201           0.033838            1.0   0.1250
+4            CIDDS-001  label_flip                         0.2     full      0.0               5        0.757551          0.812472           0.054921            0.0   0.0625
+5            CIDDS-001  label_flip                         0.3     full      0.0               5        0.765534          0.802682           0.037148            0.0   0.0625
+6            CIDDS-001        none                         0.0     full      0.0               5        0.830970          0.839136           0.008166            6.0   0.8125
+7   NF-CSE-CIC-IDS2018    additive                         0.1     full      0.0               5        0.480951          0.817679           0.336728            3.0   0.3125
+8   NF-CSE-CIC-IDS2018    additive                         0.2     full      0.0               5        0.303763          0.829878           0.526115            2.0   0.1875
+9   NF-CSE-CIC-IDS2018    additive                         0.3     full      0.0               5        0.236637          0.875480           0.638844            0.0   0.0625
+10  NF-CSE-CIC-IDS2018  label_flip                         0.1     full      0.0               5        0.793555          0.855704           0.062149            3.0   0.3125
+11  NF-CSE-CIC-IDS2018  label_flip                         0.2     full      0.0               5        0.782785          0.835174           0.052389            5.0   0.6250
+12  NF-CSE-CIC-IDS2018  label_flip                         0.3     full      0.0               5        0.795215          0.878196           0.082981            2.0   0.1875
+13  NF-CSE-CIC-IDS2018        none                         0.0     full      0.0               5        0.881722          0.881582          -0.000140            6.0   0.8125
+14          NF-ToN-IoT    additive                         0.1     full      0.0               5        0.904380          0.919721           0.015341            0.0   0.0625
+15          NF-ToN-IoT    additive                         0.2     full      0.0               5        0.897750          0.919415           0.021665            0.0   0.0625
+16          NF-ToN-IoT    additive                         0.3     full      0.0               5        0.878927          0.919584           0.040657            0.0   0.0625
+17          NF-ToN-IoT  label_flip                         0.1     full      0.0               5        0.915660          0.918032           0.002372            0.0   0.1250
+18          NF-ToN-IoT  label_flip                         0.2     full      0.0               5        0.912558          0.918938           0.006380            0.0   0.0625
+19          NF-ToN-IoT  label_flip                         0.3     full      0.0               5        0.901625          0.918227           0.016601            0.0   0.0625
+20          NF-ToN-IoT        none                         0.0     full      0.0               5        0.917487          0.919951           0.002464            1.0   0.1250
+21           UNSW-NB15    additive                         0.1     full      0.0               5        0.678903          0.700921           0.022017            0.0   0.0625
+22           UNSW-NB15    additive                         0.2     full      0.0               5        0.685042          0.698176           0.013134            4.0   0.4375
+23           UNSW-NB15    additive                         0.3     full      0.0               5        0.684614          0.684878           0.000264            7.0   1.0000
+24           UNSW-NB15  label_flip                         0.1     full      0.0               5        0.685371          0.698826           0.013455            3.0   0.3125
+25           UNSW-NB15  label_flip                         0.2     full      0.0               5        0.678966          0.685124           0.006158            4.0   0.8750
+26           UNSW-NB15  label_flip                         0.3     full      0.0               5        0.678563          0.678175          -0.000388            7.0   1.0000
+27           UNSW-NB15        none                         0.0     full      0.0               5        0.678605          0.688781           0.010175            2.0   0.1875
+     Method  Clients  Rounds  ModelParameters  BytesPerModel  ClientUploadBytes  ServerBroadcastBytes  TrustMetadataBytes  TotalEstimatedBytes                                                                                                                                                        Assumption
+0    fedavg        6      10             9857          39428            2365680               2365680                   0              4731360  FP32 full-model upload and broadcast; excludes protocol headers, compression, retries, and transport overhead. Parameter count uses representative input_dim=11.
+1  trustsec        6      10             9857          39428            2365680               2365680                 480              4731840  FP32 full-model upload and broadcast; excludes protocol headers, compression, retries, and transport overhead. Parameter count uses representative input_dim=11.
+
+COMPLETE. Results: /home/researcher2/TrustSecureFL/trustsec_results_parallel
+Outputs include main metrics, ablation, DP-style noise, FGSM, cross-dataset, communication, client trust and loss diagnostics.
+
+Mean ± std of final-round metrics:
+                                                                                            Accuracy           Precision              Recall                  F1             ROC_AUC              PR_AUC           BalancedAccuracy          
+                                                                                                mean       std      mean       std      mean       std      mean       std      mean       std      mean       std             mean       std
+Dataset            Method   Attack     RequestedMaliciousFraction Ablation         DPSigma                                                                                                                                                   
+CIDDS-001          fedavg   additive   0.1                        full             0.0      0.648661  0.130893  0.613098  0.118899  0.951795  0.046125  0.737759  0.068493  0.754482  0.369297  0.809137  0.273493         0.648661  0.130893
+                                       0.2                        full             0.0      0.700171  0.193962  0.741912  0.224308  0.853219  0.199321  0.751618  0.120051  0.772088  0.200382  0.768764  0.215874         0.700171  0.193962
+                                       0.3                        full             0.0      0.675442  0.149476  0.645385  0.158721  0.946667  0.050185  0.755280  0.086568  0.755390  0.367200  0.807310  0.271187         0.675442  0.149476
+                            label_flip 0.1                        full             0.0      0.723704  0.026004  0.657749  0.030280  0.940741  0.028057  0.773364  0.012188  0.931458  0.005223  0.941917  0.005378         0.723704  0.026004
+                                       0.2                        full             0.0      0.692023  0.047593  0.629485  0.047449  0.956581  0.036272  0.757551  0.023778  0.930477  0.005128  0.938961  0.006247         0.692023  0.047593
+                                       0.3                        full             0.0      0.712934  0.026836  0.649221  0.029602  0.935157  0.028585  0.765534  0.011318  0.928183  0.002225  0.938860  0.003030         0.712934  0.026836
+                            none       0.0                        full             0.0      0.809117  0.059582  0.764173  0.098056  0.920798  0.037325  0.830970  0.043099  0.937911  0.004512  0.946764  0.002448         0.809117  0.059582
+                   trustsec additive   0.1                        full             0.0      0.781197  0.049855  0.727803  0.066091  0.914416  0.028130  0.808443  0.033478  0.929657  0.004541  0.939988  0.003888         0.781197  0.049855
+                                       0.2                        full             0.0      0.790484  0.036338  0.740648  0.045712  0.901197  0.011350  0.812181  0.023991  0.927948  0.002730  0.939878  0.004166         0.790484  0.036338
+                                       0.3                        full             0.0      0.738575  0.140456  0.703769  0.130528  0.917379  0.046968  0.787629  0.075083  0.760512  0.373229  0.816379  0.271542         0.738575  0.140456
+                            label_flip 0.1                        full             0.0      0.783134  0.023013  0.728521  0.030899  0.906097  0.014162  0.807201  0.015530  0.931190  0.004919  0.941976  0.004083         0.783134  0.023013
+                                       0.2                        full             0.0      0.790598  0.028610  0.738426  0.038042  0.904387  0.011377  0.812472  0.020576  0.931643  0.004786  0.942482  0.005224         0.790598  0.028610
+                                       0.3                        full             0.0      0.774245  0.027634  0.715880  0.035809  0.915442  0.018528  0.802682  0.016170  0.931839  0.004030  0.942230  0.004545         0.774245  0.027634
+                            none       0.0                        full             0.0      0.825983  0.054347  0.794617  0.087055  0.894245  0.010534  0.839136  0.042776  0.938217  0.003830  0.947431  0.002860         0.825983  0.054347
+                                                                                   0.5      0.508262  0.006351  0.952778  0.064848  0.018234  0.015305  0.035348  0.028909  0.525230  0.044806  0.523201  0.039529         0.508262  0.006351
+                                                                                   1.0      0.505470  0.004782  0.786957  0.440828  0.011282  0.010108  0.022138  0.019733  0.505415  0.004696  0.505321  0.004558         0.505470  0.004782
+                                                                  no_cosine        0.0      0.817607  0.049720  0.776688  0.076688  0.905869  0.020550  0.834118  0.037190  0.938191  0.005157  0.947556  0.004341         0.817607  0.049720
+                                                                  no_divergence    0.0      0.817892  0.048287  0.776786  0.069920  0.905071  0.019401  0.834087  0.034459  0.939585  0.003166  0.947214  0.003508         0.817892  0.048287
+                                                                  no_loss_variance 0.0      0.824444  0.038291  0.785137  0.059061  0.901425  0.014096  0.838012  0.028903  0.938175  0.002551  0.947624  0.003232         0.824444  0.038291
+NF-CSE-CIC-IDS2018 fedavg   additive   0.1                        full             0.0      0.702740  0.194503  0.782568  0.437914  0.419760  0.405451  0.480951  0.448414  0.635518  0.370582  0.688068  0.292380         0.702740  0.194503
+                                       0.2                        full             0.0      0.624040  0.177499  0.388538  0.532238  0.257280  0.371157  0.303763  0.423706  0.538151  0.315181  0.588504  0.243284         0.624040  0.177499
+                                       0.3                        full             0.0      0.572320  0.063317  0.796394  0.445201  0.145480  0.127410  0.236637  0.192910  0.426083  0.219508  0.510052  0.131895         0.572320  0.063317
+                            label_flip 0.1                        full             0.0      0.832280  0.066539  0.988566  0.008060  0.673200  0.139541  0.793555  0.101228  0.893166  0.016291  0.889609  0.018406         0.832280  0.066539
+                                       0.2                        full             0.0      0.824720  0.066748  0.987669  0.007579  0.658440  0.139768  0.782785  0.099833  0.872587  0.042008  0.868320  0.044252         0.824720  0.066748
+                                       0.3                        full             0.0      0.834260  0.072175  0.989386  0.004705  0.676320  0.148614  0.795215  0.109702  0.890816  0.026676  0.887078  0.029092         0.834260  0.072175
+                            none       0.0                        full             0.0      0.892980  0.002515  0.985329  0.001581  0.797840  0.004782  0.881722  0.003053  0.903915  0.002727  0.901107  0.003110         0.892980  0.002515
+                   trustsec additive   0.1                        full             0.0      0.846600  0.055383  0.975794  0.021565  0.712880  0.124820  0.817679  0.082535  0.898010  0.011726  0.895549  0.012657         0.846600  0.055383
+                                       0.2                        full             0.0      0.857200  0.069490  0.972053  0.023748  0.737880  0.151379  0.829878  0.107980  0.889809  0.027870  0.885968  0.029252         0.857200  0.069490
+                                       0.3                        full             0.0      0.885340  0.006016  0.958609  0.019879  0.805880  0.008629  0.875480  0.005306  0.899011  0.008557  0.892254  0.018882         0.885340  0.006016
+                            label_flip 0.1                        full             0.0      0.872880  0.024811  0.982306  0.010404  0.759960  0.057656  0.855704  0.033721  0.903904  0.002904  0.901261  0.004045         0.872880  0.024811
+                                       0.2                        full             0.0      0.858220  0.027272  0.990138  0.003297  0.723800  0.057452  0.835174  0.036904  0.903034  0.002665  0.899491  0.003104         0.858220  0.027272
+                                       0.3                        full             0.0      0.888620  0.001943  0.968985  0.010096  0.803080  0.008223  0.878196  0.002209  0.903675  0.003082  0.902196  0.003619         0.888620  0.001943
+                            none       0.0                        full             0.0      0.892940  0.002613  0.986145  0.005215  0.797120  0.007468  0.881582  0.003385  0.904252  0.002820  0.901284  0.003485         0.892940  0.002613
+                                                                                   0.5      0.677520  0.266957  0.800457  0.282357  0.582440  0.301215  0.626402  0.299481  0.677596  0.266966  0.691626  0.183837         0.677520  0.266957
+                                                                                   1.0      0.598680  0.139628  0.758596  0.228220  0.600880  0.471676  0.504071  0.335930  0.598680  0.139628  0.583653  0.122962         0.598680  0.139628
+                                                                  no_cosine        0.0      0.860380  0.068735  0.985671  0.008029  0.732160  0.142876  0.832700  0.105048  0.883069  0.044510  0.879530  0.046751         0.860380  0.068735
+                                                                  no_divergence    0.0      0.883460  0.020458  0.985815  0.006854  0.778400  0.046391  0.869138  0.027679  0.904126  0.002831  0.901608  0.003239         0.883460  0.020458
+                                                                  no_loss_variance 0.0      0.892360  0.002591  0.982827  0.000937  0.798680  0.005883  0.881225  0.003278  0.904193  0.002882  0.901716  0.003311         0.892360  0.002591
+NF-ToN-IoT         fedavg   additive   0.1                        full             0.0      0.893867  0.025473  0.826313  0.033312  0.999467  0.000183  0.904380  0.020320  0.882689  0.050744  0.826654  0.033529         0.893867  0.025473
+                                       0.2                        full             0.0      0.885667  0.026235  0.815304  0.034218  0.999533  0.000183  0.897750  0.020901  0.875671  0.046201  0.815503  0.034582         0.885667  0.026235
+                                       0.3                        full             0.0      0.861667  0.030310  0.784916  0.037168  0.999533  0.000183  0.878927  0.023310  0.837552  0.055642  0.784719  0.037168         0.861667  0.030310
+                            label_flip 0.1                        full             0.0      0.907933  0.001294  0.844775  0.001945  0.999533  0.000183  0.915660  0.001074  0.920304  0.021899  0.866993  0.039481         0.907933  0.001294
+                                       0.2                        full             0.0      0.904200  0.005620  0.839536  0.008080  0.999533  0.000298  0.912558  0.004707  0.914231  0.025279  0.858466  0.046195         0.904200  0.005620
+                                       0.3                        full             0.0      0.890600  0.021925  0.821557  0.028543  0.999533  0.000298  0.901625  0.017406  0.901686  0.038423  0.841347  0.059344         0.890600  0.021925
+                            none       0.0                        full             0.0      0.910100  0.003297  0.847899  0.004834  0.999533  0.000183  0.917487  0.002764  0.913700  0.006558  0.854139  0.010932         0.910100  0.003297
+                   trustsec additive   0.1                        full             0.0      0.912767  0.003881  0.851920  0.005656  0.999267  0.000365  0.919721  0.003279  0.916420  0.007476  0.859149  0.013513         0.912767  0.003881
+                                       0.2                        full             0.0      0.912400  0.003794  0.851346  0.005485  0.999333  0.000333  0.919415  0.003208  0.915497  0.005820  0.856661  0.010166         0.912400  0.003794
+                                       0.3                        full             0.0      0.912600  0.003664  0.851634  0.005301  0.999333  0.000333  0.919584  0.003099  0.914300  0.005207  0.854192  0.008472         0.912600  0.003664
+                            label_flip 0.1                        full             0.0      0.910767  0.002835  0.848973  0.004244  0.999333  0.000333  0.918032  0.002372  0.917932  0.014319  0.861891  0.026287         0.910767  0.002835
+                                       0.2                        full             0.0      0.911833  0.002923  0.850475  0.004295  0.999400  0.000279  0.918938  0.002456  0.914786  0.008276  0.856290  0.014683         0.911833  0.002923
+                                       0.3                        full             0.0      0.911000  0.002186  0.849301  0.003139  0.999333  0.000236  0.918227  0.001843  0.922414  0.021552  0.869958  0.039306         0.911000  0.002186
+                            none       0.0                        full             0.0      0.913033  0.003696  0.852264  0.005343  0.999333  0.000333  0.919951  0.003132  0.913676  0.004462  0.853169  0.006718         0.913033  0.003696
+                                                                                   0.5      0.688700  0.165298  0.670247  0.380472  0.499667  0.470568  0.505328  0.380249  0.690521  0.164687  0.654938  0.127179         0.688700  0.165298
+                                                                                   1.0      0.690133  0.167679  0.653664  0.376421  0.550800  0.501189  0.507396  0.436270  0.690162  0.167701  0.647260  0.129011         0.690133  0.167679
+                                                                  no_cosine        0.0      0.911300  0.002548  0.849699  0.003721  0.999400  0.000365  0.918486  0.002143  0.913187  0.005261  0.852679  0.008578         0.911300  0.002548
+                                                                  no_divergence    0.0      0.910033  0.007998  0.847948  0.011568  0.999467  0.000380  0.917459  0.006715  0.911122  0.007636  0.849449  0.011051         0.910033  0.007998
+                                                                  no_loss_variance 0.0      0.913033  0.004039  0.852310  0.005904  0.999267  0.000279  0.919948  0.003412  0.914183  0.005365  0.854058  0.008270         0.913033  0.004039
+UNSW-NB15          fedavg   additive   0.1                        full             0.0      0.528500  0.002640  0.514717  0.001392  0.996900  0.001636  0.678903  0.001422  0.538465  0.003574  0.524885  0.002307         0.528500  0.002640
+                                       0.2                        full             0.0      0.541250  0.029978  0.522008  0.017068  0.996700  0.000908  0.685042  0.014610  0.550026  0.030178  0.531648  0.017248         0.541250  0.029978
+                                       0.3                        full             0.0      0.540300  0.028303  0.521446  0.016065  0.996900  0.001884  0.684614  0.013634  0.549620  0.027956  0.531185  0.015816         0.540300  0.028303
+                            label_flip 0.1                        full             0.0      0.542000  0.028456  0.522376  0.016187  0.996700  0.001605  0.685371  0.013873  0.552278  0.029032  0.532703  0.016740         0.542000  0.028456
+                                       0.2                        full             0.0      0.528350  0.003070  0.514630  0.001625  0.997500  0.002151  0.678966  0.001585  0.538850  0.004123  0.525151  0.002632         0.528350  0.003070
+                                       0.3                        full             0.0      0.528000  0.003410  0.514459  0.001781  0.996400  0.002275  0.678563  0.002037  0.533152  0.009662  0.523549  0.002395         0.528000  0.003410
+                            none       0.0                        full             0.0      0.527900  0.003060  0.514402  0.001635  0.996800  0.000671  0.678605  0.001366  0.538321  0.004241  0.525132  0.002967         0.527900  0.003060
+                   trustsec additive   0.1                        full             0.0      0.573800  0.041714  0.540914  0.024441  0.996500  0.002739  0.700921  0.020107  0.583461  0.039973  0.550852  0.022955         0.573800  0.041714
+                                       0.2                        full             0.0      0.568450  0.037743  0.537606  0.021596  0.996400  0.001981  0.698176  0.018047  0.578281  0.037321  0.547660  0.021504         0.568450  0.037743
+                                       0.3                        full             0.0      0.540750  0.030054  0.521750  0.017144  0.997000  0.002475  0.684878  0.014370  0.552054  0.028785  0.532798  0.016421         0.540750  0.030054
+                            label_flip 0.1                        full             0.0      0.569850  0.039457  0.538467  0.022585  0.996100  0.001475  0.698826  0.019237  0.579657  0.040354  0.548702  0.023590         0.569850  0.039457
+                                       0.2                        full             0.0      0.541100  0.029659  0.521923  0.016931  0.997400  0.002191  0.685124  0.014144  0.550421  0.029173  0.532617  0.016337         0.541100  0.029659
+                                       0.3                        full             0.0      0.526400  0.003291  0.513590  0.001742  0.998000  0.002525  0.678175  0.001635  0.535986  0.003695  0.523361  0.002313         0.526400  0.003291
+                            none       0.0                        full             0.0      0.547750  0.045870  0.526186  0.027194  0.998200  0.001440  0.688781  0.022605  0.558664  0.046689  0.537756  0.028231         0.547750  0.045870
+                                                                                   0.5      0.651300  0.147363  0.575018  0.379719  0.403000  0.343354  0.457469  0.375153  0.651411  0.147476  0.628387  0.123819         0.651300  0.147363
+                                                                                   1.0      0.580650  0.124811  0.578855  0.394969  0.275200  0.341460  0.304754  0.360256  0.580650  0.124811  0.563946  0.097534         0.580650  0.124811
+                                                                  no_cosine        0.0      0.553250  0.036074  0.528805  0.020449  0.997600  0.002162  0.691034  0.017586  0.563504  0.032521  0.539854  0.018586         0.553250  0.036074
+                                                                  no_divergence    0.0      0.527750  0.001820  0.514317  0.000972  0.997000  0.000354  0.678578  0.000766  0.537176  0.005380  0.525683  0.002826         0.527750  0.001820
+                                                                  no_loss_variance 0.0      0.531850  0.009498  0.516520  0.005111  0.997900  0.001517  0.680694  0.004695  0.551682  0.029662  0.533023  0.017392         0.531850  0.009498
+
+Dataset row targets:
+              Dataset                            file   rows  features  TargetPerClass  UsedPerClass  TargetMet
+0           CIDDS-001     cidds-001-openstack.parquet  17548        11           10000          8774      False
+1  NF-CSE-CIC-IDS2018      NF-CSE-CIC-IDS2018.parquet  50000        10           25000         25000       True
+2          NF-ToN-IoT              NF-ToN-IoT.parquet  30000        10           15000         15000       True
+3           UNSW-NB15  UNSW_NB15_training-set.parquet  20000        31           10000         10000       True
+
+Figures written to: /home/researcher2/TrustSecureFL/trustsec_results_parallel/figures

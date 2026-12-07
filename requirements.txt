@@ -1,0 +1,7 @@
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+pyarrow
+torch   # experiments used PyTorch 2.11.0+cu130 on an NVIDIA GB10 (DGX Spark)

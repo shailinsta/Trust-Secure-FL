@@ -1,0 +1,3 @@
+﻿Method,Upload (bytes),Broadcast (bytes),Trust metadata (bytes),Total (bytes)
+FedAvg,"2,365,680","2,365,680",0,"4,731,360"
+TrustSec-FL,"2,365,680","2,365,680",480,"4,731,840"

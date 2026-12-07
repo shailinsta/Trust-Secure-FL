@@ -1,0 +1,437 @@
+nohup: ignoring input
+==============================================================================
+TRUSTSEC-FL GPU ENVIRONMENT
+PyTorch: 2.11.0+cu130 | CUDA build: 13.0
+Device: cuda:0
+GPU: NVIDIA GB10 | memory: 130.66 GB
+BF16 supported: True
+==============================================================================
+Byzantine runs use N=10; malicious counts for 10/20/30% are [1, 2, 3], actual fractions [0.1, 0.2, 0.3].
+WARNING: cidds-001-openstack.parquet: only 8,774 examples in the minority class; target is 10,000 per class. Using all 8,774 minority rows (balanced total 17,548); report this in the manuscript.
+DATASET CIDDS-001: X=(17548, 11); attack_rate=0.5000; SHA256=1687191fd35698d7...; features=11
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+DATASET NF-CSE-CIC-IDS2018 FAILED and was skipped: ArrowInvalid: Could not open Parquet input source '<Buffer>': Parquet magic bytes not found in footer. Either the file is corrupted or this is not a parquet file.
+Traceback (most recent call last):
+  File "/home/researcher2/TrustSecureFL/trustsec_fl_parallel.py", line 1274, in prepare_datasets
+    X, y, meta = load_dataset(
+                 ^^^^^^^^^^^^^
+  File "/home/researcher2/TrustSecureFL/trustsec_fl_parallel.py", line 217, in load_dataset
+    df = pd.read_parquet(path)
+         ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ai-ml/lib/python3.12/site-packages/pandas/io/parquet.py", line 669, in read_parquet
+    return impl.read(
+           ^^^^^^^^^^
+  File "/opt/ai-ml/lib/python3.12/site-packages/pandas/io/parquet.py", line 265, in read
+    pa_table = self.api.parquet.read_table(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ai-ml/lib/python3.12/site-packages/pyarrow/parquet/core.py", line 1858, in read_table
+    dataset = ParquetDataset(
+              ^^^^^^^^^^^^^^^
+  File "/opt/ai-ml/lib/python3.12/site-packages/pyarrow/parquet/core.py", line 1427, in __init__
+    [fragment], schema=schema or fragment.physical_schema,
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pyarrow/_dataset.pyx", line 1477, in pyarrow._dataset.Fragment.physical_schema.__get__
+  File "pyarrow/error.pxi", line 155, in pyarrow.lib.pyarrow_internal_check_status
+  File "pyarrow/error.pxi", line 92, in pyarrow.lib.check_status
+pyarrow.lib.ArrowInvalid: Could not open Parquet input source '<Buffer>': Parquet magic bytes not found in footer. Either the file is corrupted or this is not a parquet file.
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+DATASET NF-ToN-IoT: X=(30000, 10); attack_rate=0.5000; SHA256=6b98ba3619fa66f8...; features=10
+DATASET UNSW-NB15: X=(20000, 31); attack_rate=0.5000; SHA256=f6989e65032e7577...; features=31
+[cross-dataset] Skipping CIDDS-001 → NF-ToN-IoT: feature dim mismatch (11 vs 10)
+[cross-dataset] Skipping CIDDS-001 → UNSW-NB15: feature dim mismatch (11 vs 31)
+[cross-dataset] Skipping NF-ToN-IoT → CIDDS-001: feature dim mismatch (10 vs 11)
+[cross-dataset] Skipping NF-ToN-IoT → UNSW-NB15: feature dim mismatch (10 vs 31)
+[cross-dataset] Skipping UNSW-NB15 → CIDDS-001: feature dim mismatch (31 vs 11)
+[cross-dataset] Skipping UNSW-NB15 → NF-ToN-IoT: feature dim mismatch (31 vs 10)
+
+PLAN: 285 trials in total; node 1/1 owns 285; 0 already done (resumed); 285 to run with 8 parallel worker(s) [20 CPU cores, 2 thread(s)/worker].
+Per-trial round logs: trustsec_results_parallel/logs/worker_<pid>.log
+[   1/285] NF-ToN-IoT         byzantine fedavg   label_flip p=0.10 full             dp=0.0                      seed=11  F1=0.9160 (82s)  | elapsed 1m24s  ~ETA 6h40m
+[   2/285] NF-ToN-IoT         byzantine trustsec label_flip p=0.10 full             dp=0.0                      seed=22  F1=0.9210 (83s)  | elapsed 1m25s  ~ETA 3h20m
+[   3/285] NF-ToN-IoT         byzantine fedavg   label_flip p=0.10 full             dp=0.0                      seed=44  F1=0.9147 (83s)  | elapsed 1m25s  ~ETA 2h13m
+[   4/285] NF-ToN-IoT         byzantine trustsec label_flip p=0.10 full             dp=0.0                      seed=33  F1=0.9178 (83s)  | elapsed 1m25s  ~ETA 1h40m
+[   5/285] NF-ToN-IoT         byzantine fedavg   label_flip p=0.10 full             dp=0.0                      seed=22  F1=0.9149 (84s)  | elapsed 1m26s  ~ETA 1h21m
+[   6/285] NF-ToN-IoT         byzantine trustsec label_flip p=0.10 full             dp=0.0                      seed=44  F1=0.9163 (85s)  | elapsed 1m27s  ~ETA 1h07m
+[   7/285] NF-ToN-IoT         byzantine trustsec label_flip p=0.10 full             dp=0.0                      seed=11  F1=0.9198 (85s)  | elapsed 1m27s  ~ETA 58m01s
+[   8/285] NF-ToN-IoT         byzantine fedavg   label_flip p=0.10 full             dp=0.0                      seed=33  F1=0.9174 (86s)  | elapsed 1m29s  ~ETA 51m23s
+[   9/285] NF-ToN-IoT         byzantine fedavg   label_flip p=0.10 full             dp=0.0                      seed=55  F1=0.9153 (83s)  | elapsed 2m47s  ~ETA 1h25m
+[  10/285] NF-ToN-IoT         byzantine trustsec label_flip p=0.10 full             dp=0.0                      seed=55  F1=0.9153 (83s)  | elapsed 2m48s  ~ETA 1h17m
+[  11/285] NF-ToN-IoT         byzantine fedavg   label_flip p=0.20 full             dp=0.0                      seed=11  F1=0.9097 (83s)  | elapsed 2m48s  ~ETA 1h10m
+[  12/285] NF-ToN-IoT         byzantine trustsec label_flip p=0.20 full             dp=0.0                      seed=22  F1=0.9215 (82s)  | elapsed 2m49s  ~ETA 1h04m
+[  13/285] NF-ToN-IoT         byzantine trustsec label_flip p=0.20 full             dp=0.0                      seed=11  F1=0.9200 (85s)  | elapsed 2m50s  ~ETA 59m23s
+[  14/285] NF-ToN-IoT         byzantine fedavg   label_flip p=0.20 full             dp=0.0                      seed=22  F1=0.9209 (84s)  | elapsed 2m50s  ~ETA 55m05s
+[  15/285] NF-ToN-IoT         byzantine fedavg   label_flip p=0.20 full             dp=0.0                      seed=33  F1=0.9101 (84s)  | elapsed 2m51s  ~ETA 51m21s
+[  16/285] NF-ToN-IoT         byzantine trustsec label_flip p=0.20 full             dp=0.0                      seed=33  F1=0.9179 (85s)  | elapsed 2m53s  ~ETA 48m40s
+[  17/285] NF-ToN-IoT         byzantine fedavg   label_flip p=0.20 full             dp=0.0                      seed=44  F1=0.9114 (81s)  | elapsed 4m08s  ~ETA 1h05m
+[  18/285] NF-ToN-IoT         byzantine trustsec label_flip p=0.20 full             dp=0.0                      seed=44  F1=0.9201 (82s)  | elapsed 4m10s  ~ETA 1h02m
+[  19/285] NF-ToN-IoT         byzantine trustsec label_flip p=0.20 full             dp=0.0                      seed=55  F1=0.9152 (82s)  | elapsed 4m11s  ~ETA 58m41s
+[  20/285] NF-ToN-IoT         byzantine fedavg   label_flip p=0.20 full             dp=0.0                      seed=55  F1=0.9106 (84s)  | elapsed 4m12s  ~ETA 55m45s
+[  21/285] NF-ToN-IoT         byzantine fedavg   label_flip p=0.30 full             dp=0.0                      seed=11  F1=0.9096 (83s)  | elapsed 4m13s  ~ETA 53m02s
+[  22/285] NF-ToN-IoT         byzantine fedavg   label_flip p=0.30 full             dp=0.0                      seed=22  F1=0.9160 (83s)  | elapsed 4m14s  ~ETA 50m40s
+[  23/285] NF-ToN-IoT         byzantine trustsec label_flip p=0.30 full             dp=0.0                      seed=11  F1=0.9198 (84s)  | elapsed 4m15s  ~ETA 48m25s
+[  24/285] NF-ToN-IoT         byzantine trustsec label_flip p=0.30 full             dp=0.0                      seed=22  F1=0.9198 (84s)  | elapsed 4m18s  ~ETA 46m45s
+[  25/285] NF-ToN-IoT         byzantine fedavg   label_flip p=0.30 full             dp=0.0                      seed=33  F1=0.9046 (82s)  | elapsed 5m30s  ~ETA 57m16s
+[  26/285] NF-ToN-IoT         byzantine fedavg   label_flip p=0.30 full             dp=0.0                      seed=55  F1=0.9065 (81s)  | elapsed 5m34s  ~ETA 55m31s
+[  27/285] NF-ToN-IoT         byzantine fedavg   label_flip p=0.30 full             dp=0.0                      seed=44  F1=0.8715 (84s)  | elapsed 5m35s  ~ETA 53m21s
+[  28/285] NF-ToN-IoT         byzantine trustsec label_flip p=0.30 full             dp=0.0                      seed=33  F1=0.9179 (84s)  | elapsed 5m35s  ~ETA 51m15s
+[  29/285] NF-ToN-IoT         byzantine trustsec label_flip p=0.30 full             dp=0.0                      seed=44  F1=0.9184 (83s)  | elapsed 5m35s  ~ETA 49m20s
+[  30/285] NF-ToN-IoT         byzantine trustsec label_flip p=0.30 full             dp=0.0                      seed=55  F1=0.9153 (83s)  | elapsed 5m36s  ~ETA 47m43s
+[  31/285] NF-ToN-IoT         byzantine fedavg   additive   p=0.10 full             dp=0.0                      seed=11  F1=0.9196 (83s)  | elapsed 5m38s  ~ETA 46m12s
+[  32/285] NF-ToN-IoT         byzantine trustsec additive   p=0.10 full             dp=0.0                      seed=11  F1=0.9199 (84s)  | elapsed 5m41s  ~ETA 45m00s
+[  33/285] NF-ToN-IoT         byzantine fedavg   additive   p=0.10 full             dp=0.0                      seed=22  F1=0.9172 (82s)  | elapsed 6m52s  ~ETA 52m30s
+[  34/285] NF-ToN-IoT         byzantine trustsec additive   p=0.10 full             dp=0.0                      seed=22  F1=0.9223 (82s)  | elapsed 6m56s  ~ETA 51m14s
+[  35/285] NF-ToN-IoT         byzantine fedavg   additive   p=0.10 full             dp=0.0                      seed=44  F1=0.9113 (82s)  | elapsed 6m57s  ~ETA 49m42s
+[  36/285] NF-ToN-IoT         byzantine trustsec additive   p=0.10 full             dp=0.0                      seed=33  F1=0.9178 (83s)  | elapsed 6m58s  ~ETA 48m14s
+[  37/285] NF-ToN-IoT         byzantine fedavg   additive   p=0.10 full             dp=0.0                      seed=33  F1=0.9041 (84s)  | elapsed 6m59s  ~ETA 46m49s
+[  38/285] NF-ToN-IoT         byzantine trustsec additive   p=0.10 full             dp=0.0                      seed=44  F1=0.9233 (84s)  | elapsed 7m00s  ~ETA 45m34s
+[  39/285] NF-ToN-IoT         byzantine fedavg   additive   p=0.10 full             dp=0.0                      seed=55  F1=0.8697 (84s)  | elapsed 7m02s  ~ETA 44m23s
+[  40/285] NF-ToN-IoT         byzantine trustsec additive   p=0.10 full             dp=0.0                      seed=55  F1=0.9153 (83s)  | elapsed 7m04s  ~ETA 43m19s
+[  41/285] NF-ToN-IoT         byzantine fedavg   additive   p=0.20 full             dp=0.0                      seed=11  F1=0.9099 (84s)  | elapsed 8m16s  ~ETA 49m14s
+[  42/285] NF-ToN-IoT         byzantine trustsec additive   p=0.20 full             dp=0.0                      seed=11  F1=0.9199 (83s)  | elapsed 8m19s  ~ETA 48m12s
+[  43/285] NF-ToN-IoT         byzantine fedavg   additive   p=0.20 full             dp=0.0                      seed=22  F1=0.9150 (83s)  | elapsed 8m20s  ~ETA 46m54s
+[  44/285] NF-ToN-IoT         byzantine trustsec additive   p=0.20 full             dp=0.0                      seed=22  F1=0.9212 (82s)  | elapsed 8m20s  ~ETA 45m43s
+[  45/285] NF-ToN-IoT         byzantine fedavg   additive   p=0.20 full             dp=0.0                      seed=33  F1=0.8818 (83s)  | elapsed 8m22s  ~ETA 44m39s
+[  46/285] NF-ToN-IoT         byzantine trustsec additive   p=0.20 full             dp=0.0                      seed=33  F1=0.9176 (84s)  | elapsed 8m25s  ~ETA 43m44s
+[  47/285] NF-ToN-IoT         byzantine fedavg   additive   p=0.20 full             dp=0.0                      seed=44  F1=0.9129 (83s)  | elapsed 8m25s  ~ETA 42m40s
+[  48/285] NF-ToN-IoT         byzantine trustsec additive   p=0.20 full             dp=0.0                      seed=44  F1=0.9233 (83s)  | elapsed 8m27s  ~ETA 41m47s
+[  49/285] NF-ToN-IoT         byzantine fedavg   additive   p=0.20 full             dp=0.0                      seed=55  F1=0.8691 (82s)  | elapsed 9m38s  ~ETA 46m25s
+[  50/285] NF-ToN-IoT         byzantine fedavg   additive   p=0.30 full             dp=0.0                      seed=11  F1=0.8925 (82s)  | elapsed 9m42s  ~ETA 45m37s
+[  51/285] NF-ToN-IoT         byzantine trustsec additive   p=0.20 full             dp=0.0                      seed=55  F1=0.9150 (83s)  | elapsed 9m43s  ~ETA 44m36s
+[  52/285] NF-ToN-IoT         byzantine trustsec additive   p=0.30 full             dp=0.0                      seed=11  F1=0.9200 (83s)  | elapsed 9m43s  ~ETA 43m34s
+[  53/285] NF-ToN-IoT         byzantine fedavg   additive   p=0.30 full             dp=0.0                      seed=22  F1=0.9086 (84s)  | elapsed 9m46s  ~ETA 42m45s
+[  54/285] NF-ToN-IoT         byzantine trustsec additive   p=0.30 full             dp=0.0                      seed=22  F1=0.9213 (83s)  | elapsed 9m48s  ~ETA 41m56s
+[  55/285] NF-ToN-IoT         byzantine trustsec additive   p=0.30 full             dp=0.0                      seed=33  F1=0.9179 (83s)  | elapsed 9m50s  ~ETA 41m11s
+[  56/285] NF-ToN-IoT         byzantine fedavg   additive   p=0.30 full             dp=0.0                      seed=33  F1=0.8737 (85s)  | elapsed 9m51s  ~ETA 40m17s
+[  57/285] NF-ToN-IoT         byzantine fedavg   additive   p=0.30 full             dp=0.0                      seed=44  F1=0.8732 (81s)  | elapsed 10m59s  ~ETA 43m58s
+[  58/285] NF-ToN-IoT         byzantine trustsec additive   p=0.30 full             dp=0.0                      seed=44  F1=0.9233 (82s)  | elapsed 11m04s  ~ETA 43m19s
+[  59/285] NF-ToN-IoT         byzantine trustsec additive   p=0.30 full             dp=0.0                      seed=55  F1=0.9153 (82s)  | elapsed 11m05s  ~ETA 42m29s
+[  60/285] NF-ToN-IoT         byzantine fedavg   additive   p=0.30 full             dp=0.0                      seed=55  F1=0.8466 (84s)  | elapsed 11m07s  ~ETA 41m42s
+[  61/285] NF-ToN-IoT         clean     fedavg   none       p=0.00 full             dp=0.0                      seed=11  F1=0.9198 (84s)  | elapsed 11m10s  ~ETA 41m00s
+[  62/285] NF-ToN-IoT         clean     trustsec none       p=0.00 full             dp=0.0                      seed=11  F1=0.9197 (82s)  | elapsed 11m10s  ~ETA 40m12s
+[  63/285] NF-ToN-IoT         clean     fedavg   none       p=0.00 full             dp=0.0                      seed=22  F1=0.9205 (83s)  | elapsed 11m14s  ~ETA 39m36s
+[  64/285] NF-ToN-IoT         clean     trustsec none       p=0.00 full             dp=0.0                      seed=22  F1=0.9226 (83s)  | elapsed 11m14s  ~ETA 38m48s
+[  65/285] NF-ToN-IoT         clean     fedavg   none       p=0.00 full             dp=0.0                      seed=33  F1=0.9142 (83s)  | elapsed 12m22s  ~ETA 41m54s
+[  66/285] NF-ToN-IoT         clean     trustsec none       p=0.00 full             dp=0.0                      seed=33  F1=0.9179 (82s)  | elapsed 12m26s  ~ETA 41m17s
+[  67/285] NF-ToN-IoT         clean     fedavg   none       p=0.00 full             dp=0.0                      seed=44  F1=0.9178 (83s)  | elapsed 12m28s  ~ETA 40m34s
+[  68/285] NF-ToN-IoT         clean     trustsec none       p=0.00 full             dp=0.0                      seed=44  F1=0.9235 (82s)  | elapsed 12m29s  ~ETA 39m52s
+[  69/285] NF-ToN-IoT         clean     fedavg   none       p=0.00 full             dp=0.0                      seed=55  F1=0.9152 (84s)  | elapsed 12m33s  ~ETA 39m19s
+[  70/285] NF-ToN-IoT         clean     trustsec none       p=0.00 full             dp=0.0                      seed=55  F1=0.9160 (85s)  | elapsed 12m36s  ~ETA 38m42s
+[  71/285] NF-ToN-IoT         ablation  trustsec none       p=0.00 no_cosine        dp=0.0                      seed=22  F1=0.9209 (82s)  | elapsed 12m36s  ~ETA 38m01s
+[  72/285] NF-ToN-IoT         ablation  trustsec none       p=0.00 no_cosine        dp=0.0                      seed=11  F1=0.9199 (83s)  | elapsed 12m37s  ~ETA 37m21s
+[  73/285] NF-ToN-IoT         ablation  trustsec none       p=0.00 no_cosine        dp=0.0                      seed=33  F1=0.9179 (82s)  | elapsed 13m45s  ~ETA 39m56s
+[  74/285] NF-ToN-IoT         ablation  trustsec none       p=0.00 no_cosine        dp=0.0                      seed=44  F1=0.9184 (83s)  | elapsed 13m49s  ~ETA 39m26s
+[  75/285] NF-ToN-IoT         ablation  trustsec none       p=0.00 no_cosine        dp=0.0                      seed=55  F1=0.9153 (82s)  | elapsed 13m50s  ~ETA 38m45s
+[  76/285] NF-ToN-IoT         ablation  trustsec none       p=0.00 no_divergence    dp=0.0                      seed=11  F1=0.9197 (84s)  | elapsed 13m53s  ~ETA 38m12s
+[  77/285] NF-ToN-IoT         ablation  trustsec none       p=0.00 no_divergence    dp=0.0                      seed=22  F1=0.9168 (80s)  | elapsed 13m54s  ~ETA 37m33s
+[  78/285] NF-ToN-IoT         ablation  trustsec none       p=0.00 no_divergence    dp=0.0                      seed=33  F1=0.9164 (82s)  | elapsed 13m57s  ~ETA 37m03s
+[  79/285] NF-ToN-IoT         ablation  trustsec none       p=0.00 no_divergence    dp=0.0                      seed=44  F1=0.9265 (85s)  | elapsed 14m01s  ~ETA 36m35s
+[  80/285] NF-ToN-IoT         ablation  trustsec none       p=0.00 no_divergence    dp=0.0                      seed=55  F1=0.9079 (85s)  | elapsed 14m02s  ~ETA 35m59s
+[  81/285] NF-ToN-IoT         ablation  trustsec none       p=0.00 no_loss_variance dp=0.0                      seed=11  F1=0.9200 (81s)  | elapsed 15m05s  ~ETA 38m00s
+[  82/285] NF-ToN-IoT         ablation  trustsec none       p=0.00 no_loss_variance dp=0.0                      seed=22  F1=0.9226 (82s)  | elapsed 15m12s  ~ETA 37m38s
+[  83/285] NF-ToN-IoT         ablation  trustsec none       p=0.00 no_loss_variance dp=0.0                      seed=33  F1=0.9181 (86s)  | elapsed 15m16s  ~ETA 37m10s
+[  84/285] NF-ToN-IoT         ablation  trustsec none       p=0.00 no_loss_variance dp=0.0                      seed=44  F1=0.9237 (83s)  | elapsed 15m16s  ~ETA 36m33s
+[  85/285] NF-ToN-IoT         ablation  trustsec none       p=0.00 no_loss_variance dp=0.0                      seed=55  F1=0.9153 (83s)  | elapsed 15m17s  ~ETA 35m58s
+[  86/285] NF-ToN-IoT         dp        trustsec none       p=0.00 full             dp=0.5                      seed=11  F1=0.2909 (83s)  | elapsed 15m21s  ~ETA 35m31s
+[  87/285] NF-ToN-IoT         dp        trustsec none       p=0.00 full             dp=0.5                      seed=22  F1=0.0000 (81s)  | elapsed 15m23s  ~ETA 35m01s
+[  88/285] NF-ToN-IoT         dp        trustsec none       p=0.00 full             dp=0.5                      seed=33  F1=0.4815 (82s)  | elapsed 15m24s  ~ETA 34m29s
+[  89/285] UNSW-NB15          byzantine fedavg   label_flip p=0.10 full             dp=0.0                      seed=11  F1=0.6777 (55s)  | elapsed 16m19s  ~ETA 35m58s
+[  90/285] NF-ToN-IoT         dp        trustsec none       p=0.00 full             dp=0.5                      seed=44  F1=0.8737 (82s)  | elapsed 16m27s  ~ETA 35m40s
+[  91/285] NF-ToN-IoT         dp        trustsec none       p=0.00 full             dp=0.5                      seed=55  F1=0.8805 (82s)  | elapsed 16m33s  ~ETA 35m19s
+[  92/285] NF-ToN-IoT         dp        trustsec none       p=0.00 full             dp=1.0                      seed=22  F1=0.0000 (82s)  | elapsed 16m39s  ~ETA 34m56s
+[  93/285] NF-ToN-IoT         dp        trustsec none       p=0.00 full             dp=1.0                      seed=11  F1=0.7783 (85s)  | elapsed 16m41s  ~ETA 34m27s
+[  94/285] NF-ToN-IoT         dp        trustsec none       p=0.00 full             dp=1.0                      seed=33  F1=0.0625 (86s)  | elapsed 16m42s  ~ETA 33m57s
+[  95/285] NF-ToN-IoT         dp        trustsec none       p=0.00 full             dp=1.0                      seed=44  F1=0.8634 (82s)  | elapsed 16m43s  ~ETA 33m26s
+[  96/285] NF-ToN-IoT         dp        trustsec none       p=0.00 full             dp=1.0                      seed=55  F1=0.8327 (83s)  | elapsed 16m46s  ~ETA 33m01s
+[  97/285] UNSW-NB15          byzantine trustsec label_flip p=0.10 full             dp=0.0                      seed=11  F1=0.6775 (54s)  | elapsed 17m14s  ~ETA 33m24s
+[  98/285] UNSW-NB15          byzantine fedavg   label_flip p=0.10 full             dp=0.0                      seed=22  F1=0.6800 (55s)  | elapsed 17m23s  ~ETA 33m10s
+[  99/285] UNSW-NB15          byzantine trustsec label_flip p=0.10 full             dp=0.0                      seed=22  F1=0.6782 (55s)  | elapsed 17m28s  ~ETA 32m50s
+[ 100/285] UNSW-NB15          byzantine fedavg   label_flip p=0.10 full             dp=0.0                      seed=33  F1=0.6784 (55s)  | elapsed 17m34s  ~ETA 32m30s
+[ 101/285] UNSW-NB15          byzantine trustsec label_flip p=0.10 full             dp=0.0                      seed=33  F1=0.7100 (56s)  | elapsed 17m37s  ~ETA 32m06s
+[ 102/285] UNSW-NB15          byzantine fedavg   label_flip p=0.10 full             dp=0.0                      seed=44  F1=0.6807 (56s)  | elapsed 17m38s  ~ETA 31m38s
+[ 103/285] UNSW-NB15          byzantine trustsec label_flip p=0.10 full             dp=0.0                      seed=44  F1=0.7142 (56s)  | elapsed 17m38s  ~ETA 31m10s
+[ 104/285] UNSW-NB15          byzantine fedavg   label_flip p=0.10 full             dp=0.0                      seed=55  F1=0.7101 (55s)  | elapsed 17m41s  ~ETA 30m47s
+[ 105/285] UNSW-NB15          byzantine trustsec label_flip p=0.10 full             dp=0.0                      seed=55  F1=0.7143 (56s)  | elapsed 18m10s  ~ETA 31m09s
+[ 106/285] UNSW-NB15          byzantine fedavg   label_flip p=0.20 full             dp=0.0                      seed=11  F1=0.6776 (55s)  | elapsed 18m17s  ~ETA 30m53s
+[ 107/285] UNSW-NB15          byzantine trustsec label_flip p=0.20 full             dp=0.0                      seed=11  F1=0.6774 (55s)  | elapsed 18m24s  ~ETA 30m36s
+[ 108/285] UNSW-NB15          byzantine fedavg   label_flip p=0.20 full             dp=0.0                      seed=22  F1=0.6799 (57s)  | elapsed 18m31s  ~ETA 30m21s
+[ 109/285] UNSW-NB15          byzantine trustsec label_flip p=0.20 full             dp=0.0                      seed=22  F1=0.6780 (55s)  | elapsed 18m32s  ~ETA 29m55s
+[ 110/285] UNSW-NB15          byzantine trustsec label_flip p=0.20 full             dp=0.0                      seed=33  F1=0.7103 (55s)  | elapsed 18m33s  ~ETA 29m32s
+[ 111/285] UNSW-NB15          byzantine fedavg   label_flip p=0.20 full             dp=0.0                      seed=33  F1=0.6772 (56s)  | elapsed 18m34s  ~ETA 29m07s
+[ 112/285] UNSW-NB15          byzantine fedavg   label_flip p=0.20 full             dp=0.0                      seed=44  F1=0.6810 (55s)  | elapsed 18m36s  ~ETA 28m44s
+[ 113/285] UNSW-NB15          byzantine trustsec label_flip p=0.20 full             dp=0.0                      seed=44  F1=0.6810 (55s)  | elapsed 19m05s  ~ETA 29m03s
+[ 114/285] UNSW-NB15          byzantine fedavg   label_flip p=0.20 full             dp=0.0                      seed=55  F1=0.6792 (55s)  | elapsed 19m12s  ~ETA 28m48s
+[ 115/285] UNSW-NB15          byzantine trustsec label_flip p=0.20 full             dp=0.0                      seed=55  F1=0.6789 (56s)  | elapsed 19m20s  ~ETA 28m34s
+[ 116/285] UNSW-NB15          byzantine fedavg   label_flip p=0.30 full             dp=0.0                      seed=11  F1=0.6770 (55s)  | elapsed 19m26s  ~ETA 28m19s
+[ 117/285] UNSW-NB15          byzantine trustsec label_flip p=0.30 full             dp=0.0                      seed=11  F1=0.6772 (55s)  | elapsed 19m27s  ~ETA 27m56s
+[ 118/285] UNSW-NB15          byzantine fedavg   label_flip p=0.30 full             dp=0.0                      seed=22  F1=0.6802 (56s)  | elapsed 19m29s  ~ETA 27m35s
+[ 119/285] UNSW-NB15          byzantine trustsec label_flip p=0.30 full             dp=0.0                      seed=22  F1=0.6776 (56s)  | elapsed 19m30s  ~ETA 27m13s
+[ 120/285] UNSW-NB15          byzantine fedavg   label_flip p=0.30 full             dp=0.0                      seed=33  F1=0.6785 (55s)  | elapsed 19m31s  ~ETA 26m50s
+[ 121/285] UNSW-NB15          byzantine trustsec label_flip p=0.30 full             dp=0.0                      seed=33  F1=0.6775 (56s)  | elapsed 20m01s  ~ETA 27m08s
+[ 122/285] UNSW-NB15          byzantine fedavg   label_flip p=0.30 full             dp=0.0                      seed=44  F1=0.6810 (55s)  | elapsed 20m07s  ~ETA 26m53s
+[ 123/285] UNSW-NB15          byzantine trustsec label_flip p=0.30 full             dp=0.0                      seed=44  F1=0.6811 (56s)  | elapsed 20m16s  ~ETA 26m41s
+[ 124/285] UNSW-NB15          byzantine fedavg   label_flip p=0.30 full             dp=0.0                      seed=55  F1=0.6762 (54s)  | elapsed 20m20s  ~ETA 26m25s
+[ 125/285] UNSW-NB15          byzantine trustsec label_flip p=0.30 full             dp=0.0                      seed=55  F1=0.6775 (56s)  | elapsed 20m23s  ~ETA 26m06s
+[ 126/285] UNSW-NB15          byzantine fedavg   additive   p=0.10 full             dp=0.0                      seed=11  F1=0.6773 (55s)  | elapsed 20m25s  ~ETA 25m46s
+[ 127/285] UNSW-NB15          byzantine fedavg   additive   p=0.10 full             dp=0.0                      seed=22  F1=0.6796 (55s)  | elapsed 20m26s  ~ETA 25m26s
+[ 128/285] UNSW-NB15          byzantine trustsec additive   p=0.10 full             dp=0.0                      seed=11  F1=0.7246 (56s)  | elapsed 20m26s  ~ETA 25m04s
+[ 129/285] UNSW-NB15          byzantine trustsec additive   p=0.10 full             dp=0.0                      seed=22  F1=0.7101 (56s)  | elapsed 20m57s  ~ETA 25m20s
+[ 130/285] UNSW-NB15          byzantine fedavg   additive   p=0.10 full             dp=0.0                      seed=33  F1=0.6782 (56s)  | elapsed 21m03s  ~ETA 25m06s
+[ 131/285] UNSW-NB15          byzantine trustsec additive   p=0.10 full             dp=0.0                      seed=33  F1=0.6785 (55s)  | elapsed 21m11s  ~ETA 24m54s
+[ 132/285] UNSW-NB15          byzantine fedavg   additive   p=0.10 full             dp=0.0                      seed=44  F1=0.6810 (55s)  | elapsed 21m16s  ~ETA 24m39s
+[ 133/285] UNSW-NB15          byzantine trustsec additive   p=0.10 full             dp=0.0                      seed=44  F1=0.6813 (55s)  | elapsed 21m19s  ~ETA 24m21s
+[ 134/285] UNSW-NB15          byzantine fedavg   additive   p=0.10 full             dp=0.0                      seed=55  F1=0.6783 (55s)  | elapsed 21m20s  ~ETA 24m03s
+[ 135/285] UNSW-NB15          byzantine trustsec additive   p=0.10 full             dp=0.0                      seed=55  F1=0.7102 (55s)  | elapsed 21m22s  ~ETA 23m44s
+[ 136/285] UNSW-NB15          byzantine fedavg   additive   p=0.20 full             dp=0.0                      seed=11  F1=0.6773 (56s)  | elapsed 21m22s  ~ETA 23m25s
+[ 137/285] UNSW-NB15          byzantine trustsec additive   p=0.20 full             dp=0.0                      seed=11  F1=0.7097 (56s)  | elapsed 21m53s  ~ETA 23m38s
+[ 138/285] UNSW-NB15          byzantine fedavg   additive   p=0.20 full             dp=0.0                      seed=22  F1=0.6782 (57s)  | elapsed 22m00s  ~ETA 23m26s
+[ 139/285] UNSW-NB15          byzantine trustsec additive   p=0.20 full             dp=0.0                      seed=22  F1=0.6778 (55s)  | elapsed 22m06s  ~ETA 23m13s
+[ 140/285] UNSW-NB15          byzantine fedavg   additive   p=0.20 full             dp=0.0                      seed=33  F1=0.6782 (56s)  | elapsed 22m11s  ~ETA 22m59s
+[ 141/285] UNSW-NB15          byzantine trustsec additive   p=0.20 full             dp=0.0                      seed=33  F1=0.7100 (55s)  | elapsed 22m14s  ~ETA 22m42s
+[ 142/285] UNSW-NB15          byzantine fedavg   additive   p=0.20 full             dp=0.0                      seed=44  F1=0.6803 (55s)  | elapsed 22m15s  ~ETA 22m25s
+[ 143/285] UNSW-NB15          byzantine trustsec additive   p=0.20 full             dp=0.0                      seed=44  F1=0.7142 (54s)  | elapsed 22m16s  ~ETA 22m07s
+[ 144/285] UNSW-NB15          byzantine fedavg   additive   p=0.20 full             dp=0.0                      seed=55  F1=0.7111 (56s)  | elapsed 22m18s  ~ETA 21m50s
+[ 145/285] UNSW-NB15          byzantine trustsec additive   p=0.20 full             dp=0.0                      seed=55  F1=0.6792 (56s)  | elapsed 22m49s  ~ETA 22m01s
+[ 146/285] UNSW-NB15          byzantine fedavg   additive   p=0.30 full             dp=0.0                      seed=11  F1=0.6774 (56s)  | elapsed 22m56s  ~ETA 21m50s
+[ 147/285] UNSW-NB15          byzantine trustsec additive   p=0.30 full             dp=0.0                      seed=11  F1=0.6772 (55s)  | elapsed 23m02s  ~ETA 21m37s
+[ 148/285] UNSW-NB15          byzantine fedavg   additive   p=0.30 full             dp=0.0                      seed=22  F1=0.6788 (55s)  | elapsed 23m06s  ~ETA 21m23s
+[ 149/285] UNSW-NB15          byzantine trustsec additive   p=0.30 full             dp=0.0                      seed=22  F1=0.6780 (56s)  | elapsed 23m10s  ~ETA 21m09s
+[ 150/285] UNSW-NB15          byzantine trustsec additive   p=0.30 full             dp=0.0                      seed=33  F1=0.7104 (55s)  | elapsed 23m11s  ~ETA 20m52s
+[ 151/285] UNSW-NB15          byzantine fedavg   additive   p=0.30 full             dp=0.0                      seed=33  F1=0.6772 (56s)  | elapsed 23m12s  ~ETA 20m35s
+[ 152/285] UNSW-NB15          byzantine fedavg   additive   p=0.30 full             dp=0.0                      seed=44  F1=0.6807 (56s)  | elapsed 23m14s  ~ETA 20m20s
+[ 153/285] UNSW-NB15          byzantine trustsec additive   p=0.30 full             dp=0.0                      seed=44  F1=0.6811 (56s)  | elapsed 23m45s  ~ETA 20m29s
+[ 154/285] UNSW-NB15          byzantine fedavg   additive   p=0.30 full             dp=0.0                      seed=55  F1=0.7089 (55s)  | elapsed 23m51s  ~ETA 20m17s
+[ 155/285] CIDDS-001          byzantine fedavg   label_flip p=0.10 full             dp=0.0                      seed=11  F1=0.7615 (50s)  | elapsed 23m56s  ~ETA 20m04s
+[ 156/285] UNSW-NB15          byzantine trustsec additive   p=0.30 full             dp=0.0                      seed=55  F1=0.6776 (55s)  | elapsed 23m57s  ~ETA 19m48s
+[ 157/285] CIDDS-001          byzantine trustsec label_flip p=0.10 full             dp=0.0                      seed=11  F1=0.8056 (50s)  | elapsed 24m00s  ~ETA 19m34s
+[ 158/285] CIDDS-001          byzantine trustsec label_flip p=0.10 full             dp=0.0                      seed=22  F1=0.8107 (49s)  | elapsed 24m01s  ~ETA 19m18s
+[ 159/285] CIDDS-001          byzantine fedavg   label_flip p=0.10 full             dp=0.0                      seed=22  F1=0.7633 (50s)  | elapsed 24m01s  ~ETA 19m02s
+[ 160/285] CIDDS-001          byzantine fedavg   label_flip p=0.10 full             dp=0.0                      seed=33  F1=0.7913 (51s)  | elapsed 24m05s  ~ETA 18m49s
+[ 161/285] CIDDS-001          byzantine trustsec label_flip p=0.10 full             dp=0.0                      seed=33  F1=0.7865 (51s)  | elapsed 24m36s  ~ETA 18m56s
+[ 162/285] CIDDS-001          byzantine fedavg   label_flip p=0.10 full             dp=0.0                      seed=44  F1=0.7788 (49s)  | elapsed 24m40s  ~ETA 18m44s
+[ 163/285] CIDDS-001          byzantine trustsec label_flip p=0.10 full             dp=0.0                      seed=44  F1=0.8036 (49s)  | elapsed 24m45s  ~ETA 18m32s
+[ 164/285] CIDDS-001          byzantine fedavg   label_flip p=0.10 full             dp=0.0                      seed=55  F1=0.7719 (49s)  | elapsed 24m46s  ~ETA 18m16s
+[ 165/285] CIDDS-001          byzantine trustsec label_flip p=0.10 full             dp=0.0                      seed=55  F1=0.8297 (50s)  | elapsed 24m50s  ~ETA 18m04s
+[ 166/285] CIDDS-001          byzantine trustsec label_flip p=0.20 full             dp=0.0                      seed=11  F1=0.8044 (49s)  | elapsed 24m51s  ~ETA 17m49s
+[ 167/285] CIDDS-001          byzantine fedavg   label_flip p=0.20 full             dp=0.0                      seed=11  F1=0.7703 (50s)  | elapsed 24m51s  ~ETA 17m33s
+[ 168/285] CIDDS-001          byzantine fedavg   label_flip p=0.20 full             dp=0.0                      seed=22  F1=0.7549 (49s)  | elapsed 24m54s  ~ETA 17m21s
+[ 169/285] CIDDS-001          byzantine trustsec label_flip p=0.20 full             dp=0.0                      seed=22  F1=0.7996 (50s)  | elapsed 25m26s  ~ETA 17m27s
+[ 170/285] CIDDS-001          byzantine fedavg   label_flip p=0.20 full             dp=0.0                      seed=33  F1=0.7424 (50s)  | elapsed 25m30s  ~ETA 17m15s
+[ 171/285] CIDDS-001          byzantine trustsec label_flip p=0.20 full             dp=0.0                      seed=33  F1=0.8215 (50s)  | elapsed 25m35s  ~ETA 17m03s
+[ 172/285] CIDDS-001          byzantine fedavg   label_flip p=0.20 full             dp=0.0                      seed=44  F1=0.7905 (50s)  | elapsed 25m36s  ~ETA 16m49s
+[ 173/285] CIDDS-001          byzantine trustsec label_flip p=0.20 full             dp=0.0                      seed=44  F1=0.8440 (50s)  | elapsed 25m40s  ~ETA 16m37s
+[ 174/285] CIDDS-001          byzantine fedavg   label_flip p=0.20 full             dp=0.0                      seed=55  F1=0.7297 (50s)  | elapsed 25m41s  ~ETA 16m23s
+[ 175/285] CIDDS-001          byzantine trustsec label_flip p=0.20 full             dp=0.0                      seed=55  F1=0.7929 (51s)  | elapsed 25m42s  ~ETA 16m09s
+[ 176/285] CIDDS-001          byzantine fedavg   label_flip p=0.30 full             dp=0.0                      seed=11  F1=0.7502 (50s)  | elapsed 25m45s  ~ETA 15m57s
+[ 177/285] CIDDS-001          byzantine trustsec label_flip p=0.30 full             dp=0.0                      seed=11  F1=0.8050 (52s)  | elapsed 26m17s  ~ETA 16m02s
+[ 178/285] CIDDS-001          byzantine fedavg   label_flip p=0.30 full             dp=0.0                      seed=22  F1=0.7697 (50s)  | elapsed 26m21s  ~ETA 15m50s
+[ 179/285] CIDDS-001          byzantine trustsec label_flip p=0.30 full             dp=0.0                      seed=22  F1=0.7781 (51s)  | elapsed 26m26s  ~ETA 15m39s
+[ 180/285] CIDDS-001          byzantine fedavg   label_flip p=0.30 full             dp=0.0                      seed=33  F1=0.7630 (51s)  | elapsed 26m26s  ~ETA 15m25s
+[ 181/285] CIDDS-001          byzantine trustsec label_flip p=0.30 full             dp=0.0                      seed=33  F1=0.8159 (50s)  | elapsed 26m31s  ~ETA 15m14s
+[ 182/285] CIDDS-001          byzantine fedavg   label_flip p=0.30 full             dp=0.0                      seed=44  F1=0.7813 (51s)  | elapsed 26m32s  ~ETA 15m01s
+[ 183/285] CIDDS-001          byzantine trustsec label_flip p=0.30 full             dp=0.0                      seed=44  F1=0.8178 (51s)  | elapsed 26m33s  ~ETA 14m47s
+[ 184/285] CIDDS-001          byzantine fedavg   label_flip p=0.30 full             dp=0.0                      seed=55  F1=0.7634 (50s)  | elapsed 26m35s  ~ETA 14m35s
+[ 185/285] CIDDS-001          byzantine trustsec label_flip p=0.30 full             dp=0.0                      seed=55  F1=0.7967 (50s)  | elapsed 27m07s  ~ETA 14m39s
+[ 186/285] CIDDS-001          byzantine fedavg   additive   p=0.10 full             dp=0.0                      seed=11  F1=0.7468 (50s)  | elapsed 27m10s  ~ETA 14m28s
+[ 187/285] CIDDS-001          byzantine fedavg   additive   p=0.10 full             dp=0.0                      seed=22  F1=0.6906 (50s)  | elapsed 27m16s  ~ETA 14m17s
+[ 188/285] CIDDS-001          byzantine trustsec additive   p=0.10 full             dp=0.0                      seed=11  F1=0.7922 (50s)  | elapsed 27m16s  ~ETA 14m04s
+[ 189/285] CIDDS-001          byzantine trustsec additive   p=0.10 full             dp=0.0                      seed=22  F1=0.7687 (50s)  | elapsed 27m20s  ~ETA 13m53s
+[ 190/285] CIDDS-001          byzantine fedavg   additive   p=0.10 full             dp=0.0                      seed=33  F1=0.7447 (49s)  | elapsed 27m21s  ~ETA 13m40s
+[ 191/285] CIDDS-001          byzantine trustsec additive   p=0.10 full             dp=0.0                      seed=33  F1=0.8596 (49s)  | elapsed 27m22s  ~ETA 13m28s
+[ 192/285] CIDDS-001          byzantine fedavg   additive   p=0.10 full             dp=0.0                      seed=44  F1=0.6641 (51s)  | elapsed 27m27s  ~ETA 13m17s
+[ 193/285] CIDDS-001          byzantine trustsec additive   p=0.10 full             dp=0.0                      seed=44  F1=0.8083 (50s)  | elapsed 27m57s  ~ETA 13m19s
+[ 194/285] CIDDS-001          byzantine fedavg   additive   p=0.10 full             dp=0.0                      seed=55  F1=0.8426 (49s)  | elapsed 28m00s  ~ETA 13m08s
+[ 195/285] CIDDS-001          byzantine fedavg   additive   p=0.20 full             dp=0.0                      seed=11  F1=0.8685 (50s)  | elapsed 28m06s  ~ETA 12m58s
+[ 196/285] CIDDS-001          byzantine trustsec additive   p=0.10 full             dp=0.0                      seed=55  F1=0.8135 (51s)  | elapsed 28m07s  ~ETA 12m46s
+[ 197/285] CIDDS-001          byzantine trustsec additive   p=0.20 full             dp=0.0                      seed=11  F1=0.8276 (49s)  | elapsed 28m09s  ~ETA 12m34s
+[ 198/285] CIDDS-001          byzantine fedavg   additive   p=0.20 full             dp=0.0                      seed=22  F1=0.6649 (50s)  | elapsed 28m11s  ~ETA 12m23s
+[ 199/285] CIDDS-001          byzantine trustsec additive   p=0.20 full             dp=0.0                      seed=22  F1=0.7746 (50s)  | elapsed 28m12s  ~ETA 12m11s
+[ 200/285] CIDDS-001          byzantine fedavg   additive   p=0.20 full             dp=0.0                      seed=33  F1=0.6632 (49s)  | elapsed 28m16s  ~ETA 12m00s
+[ 201/285] CIDDS-001          byzantine trustsec additive   p=0.20 full             dp=0.0                      seed=33  F1=0.8058 (49s)  | elapsed 28m46s  ~ETA 12m01s
+[ 202/285] CIDDS-001          byzantine fedavg   additive   p=0.20 full             dp=0.0                      seed=44  F1=0.8968 (50s)  | elapsed 28m50s  ~ETA 11m50s
+[ 203/285] CIDDS-001          byzantine trustsec additive   p=0.20 full             dp=0.0                      seed=44  F1=0.8365 (49s)  | elapsed 28m55s  ~ETA 11m41s
+[ 204/285] CIDDS-001          byzantine fedavg   additive   p=0.20 full             dp=0.0                      seed=55  F1=0.6646 (50s)  | elapsed 28m57s  ~ETA 11m29s
+[ 205/285] CIDDS-001          byzantine trustsec additive   p=0.20 full             dp=0.0                      seed=55  F1=0.8164 (50s)  | elapsed 28m59s  ~ETA 11m18s
+[ 206/285] CIDDS-001          byzantine fedavg   additive   p=0.30 full             dp=0.0                      seed=11  F1=0.8944 (50s)  | elapsed 29m01s  ~ETA 11m07s
+[ 207/285] CIDDS-001          byzantine trustsec additive   p=0.30 full             dp=0.0                      seed=11  F1=0.8711 (50s)  | elapsed 29m01s  ~ETA 10m56s
+[ 208/285] CIDDS-001          byzantine fedavg   additive   p=0.30 full             dp=0.0                      seed=22  F1=0.6667 (49s)  | elapsed 29m05s  ~ETA 10m46s
+[ 209/285] CIDDS-001          byzantine trustsec additive   p=0.30 full             dp=0.0                      seed=22  F1=0.8018 (50s)  | elapsed 29m36s  ~ETA 10m46s
+[ 210/285] CIDDS-001          byzantine fedavg   additive   p=0.30 full             dp=0.0                      seed=33  F1=0.7029 (49s)  | elapsed 29m39s  ~ETA 10m35s
+[ 211/285] CIDDS-001          byzantine trustsec additive   p=0.30 full             dp=0.0                      seed=33  F1=0.8146 (50s)  | elapsed 29m45s  ~ETA 10m26s
+[ 212/285] CIDDS-001          byzantine fedavg   additive   p=0.30 full             dp=0.0                      seed=44  F1=0.7528 (49s)  | elapsed 29m46s  ~ETA 10m15s
+[ 213/285] CIDDS-001          byzantine trustsec additive   p=0.30 full             dp=0.0                      seed=44  F1=0.7839 (49s)  | elapsed 29m48s  ~ETA 10m04s
+[ 214/285] CIDDS-001          byzantine trustsec additive   p=0.30 full             dp=0.0                      seed=55  F1=0.6667 (50s)  | elapsed 29m51s  ~ETA 9m54s
+[ 215/285] CIDDS-001          byzantine fedavg   additive   p=0.30 full             dp=0.0                      seed=55  F1=0.7596 (51s)  | elapsed 29m52s  ~ETA 9m43s
+[ 216/285] UNSW-NB15          clean     fedavg   none       p=0.00 full             dp=0.0                      seed=11  F1=0.6781 (55s)  | elapsed 30m00s  ~ETA 9m35s
+[ 217/285] UNSW-NB15          clean     trustsec none       p=0.00 full             dp=0.0                      seed=11  F1=0.6789 (55s)  | elapsed 30m31s  ~ETA 9m33s
+[ 218/285] UNSW-NB15          clean     fedavg   none       p=0.00 full             dp=0.0                      seed=22  F1=0.6780 (55s)  | elapsed 30m34s  ~ETA 9m23s
+[ 219/285] UNSW-NB15          clean     fedavg   none       p=0.00 full             dp=0.0                      seed=33  F1=0.6782 (56s)  | elapsed 30m42s  ~ETA 9m15s
+[ 220/285] UNSW-NB15          clean     trustsec none       p=0.00 full             dp=0.0                      seed=22  F1=0.6782 (56s)  | elapsed 30m42s  ~ETA 9m04s
+[ 221/285] UNSW-NB15          clean     trustsec none       p=0.00 full             dp=0.0                      seed=33  F1=0.6780 (55s)  | elapsed 30m43s  ~ETA 8m53s
+[ 222/285] UNSW-NB15          clean     fedavg   none       p=0.00 full             dp=0.0                      seed=44  F1=0.6810 (55s)  | elapsed 30m46s  ~ETA 8m44s
+[ 223/285] UNSW-NB15          clean     trustsec none       p=0.00 full             dp=0.0                      seed=44  F1=0.7292 (55s)  | elapsed 30m46s  ~ETA 8m33s
+[ 224/285] UNSW-NB15          clean     fedavg   none       p=0.00 full             dp=0.0                      seed=55  F1=0.6776 (56s)  | elapsed 30m56s  ~ETA 8m25s
+[ 225/285] UNSW-NB15          clean     trustsec none       p=0.00 full             dp=0.0                      seed=55  F1=0.6796 (55s)  | elapsed 31m26s  ~ETA 8m23s
+[ 226/285] UNSW-NB15          ablation  trustsec none       p=0.00 no_cosine        dp=0.0                      seed=11  F1=0.6773 (55s)  | elapsed 31m29s  ~ETA 8m13s
+[ 227/285] UNSW-NB15          ablation  trustsec none       p=0.00 no_cosine        dp=0.0                      seed=22  F1=0.7117 (55s)  | elapsed 31m37s  ~ETA 8m04s
+[ 228/285] UNSW-NB15          ablation  trustsec none       p=0.00 no_cosine        dp=0.0                      seed=33  F1=0.7088 (56s)  | elapsed 31m38s  ~ETA 7m54s
+[ 229/285] UNSW-NB15          ablation  trustsec none       p=0.00 no_cosine        dp=0.0                      seed=44  F1=0.6799 (55s)  | elapsed 31m38s  ~ETA 7m44s
+[ 230/285] UNSW-NB15          ablation  trustsec none       p=0.00 no_divergence    dp=0.0                      seed=11  F1=0.6787 (55s)  | elapsed 31m42s  ~ETA 7m34s
+[ 231/285] UNSW-NB15          ablation  trustsec none       p=0.00 no_cosine        dp=0.0                      seed=55  F1=0.6775 (57s)  | elapsed 31m43s  ~ETA 7m24s
+[ 232/285] UNSW-NB15          ablation  trustsec none       p=0.00 no_divergence    dp=0.0                      seed=22  F1=0.6782 (57s)  | elapsed 31m52s  ~ETA 7m16s
+[ 233/285] UNSW-NB15          ablation  trustsec none       p=0.00 no_divergence    dp=0.0                      seed=33  F1=0.6786 (55s)  | elapsed 32m21s  ~ETA 7m13s
+[ 234/285] UNSW-NB15          ablation  trustsec none       p=0.00 no_divergence    dp=0.0                      seed=44  F1=0.6797 (56s)  | elapsed 32m25s  ~ETA 7m03s
+[ 235/285] UNSW-NB15          ablation  trustsec none       p=0.00 no_divergence    dp=0.0                      seed=55  F1=0.6776 (55s)  | elapsed 32m32s  ~ETA 6m55s
+[ 236/285] UNSW-NB15          ablation  trustsec none       p=0.00 no_loss_variance dp=0.0                      seed=22  F1=0.6780 (55s)  | elapsed 32m34s  ~ETA 6m45s
+[ 237/285] UNSW-NB15          ablation  trustsec none       p=0.00 no_loss_variance dp=0.0                      seed=11  F1=0.6779 (56s)  | elapsed 32m34s  ~ETA 6m35s
+[ 238/285] UNSW-NB15          ablation  trustsec none       p=0.00 no_loss_variance dp=0.0                      seed=33  F1=0.6887 (56s)  | elapsed 32m37s  ~ETA 6m26s
+[ 239/285] UNSW-NB15          ablation  trustsec none       p=0.00 no_loss_variance dp=0.0                      seed=44  F1=0.6811 (55s)  | elapsed 32m38s  ~ETA 6m16s
+[ 240/285] UNSW-NB15          ablation  trustsec none       p=0.00 no_loss_variance dp=0.0                      seed=55  F1=0.6778 (56s)  | elapsed 32m48s  ~ETA 6m09s
+[ 241/285] UNSW-NB15          dp        trustsec none       p=0.00 full             dp=0.5                      seed=11  F1=0.7167 (55s)  | elapsed 33m17s  ~ETA 6m04s
+[ 242/285] UNSW-NB15          dp        trustsec none       p=0.00 full             dp=0.5                      seed=22  F1=0.0969 (54s)  | elapsed 33m18s  ~ETA 5m55s
+[ 243/285] UNSW-NB15          dp        trustsec none       p=0.00 full             dp=0.5                      seed=33  F1=0.7488 (55s)  | elapsed 33m27s  ~ETA 5m47s
+[ 244/285] UNSW-NB15          dp        trustsec none       p=0.00 full             dp=0.5                      seed=44  F1=0.0000 (56s)  | elapsed 33m29s  ~ETA 5m37s
+[ 245/285] UNSW-NB15          dp        trustsec none       p=0.00 full             dp=0.5                      seed=55  F1=0.7250 (56s)  | elapsed 33m30s  ~ETA 5m28s
+[ 246/285] UNSW-NB15          dp        trustsec none       p=0.00 full             dp=1.0                      seed=22  F1=0.1318 (56s)  | elapsed 33m34s  ~ETA 5m19s
+[ 247/285] UNSW-NB15          dp        trustsec none       p=0.00 full             dp=1.0                      seed=11  F1=0.6672 (56s)  | elapsed 33m34s  ~ETA 5m09s
+[ 248/285] UNSW-NB15          dp        trustsec none       p=0.00 full             dp=1.0                      seed=33  F1=0.0030 (54s)  | elapsed 33m42s  ~ETA 5m01s
+[ 249/285] UNSW-NB15          dp        trustsec none       p=0.00 full             dp=1.0                      seed=44  F1=0.0000 (54s)  | elapsed 34m11s  ~ETA 4m56s
+[ 250/285] UNSW-NB15          dp        trustsec none       p=0.00 full             dp=1.0                      seed=55  F1=0.7218 (57s)  | elapsed 34m15s  ~ETA 4m47s
+[ 251/285] CIDDS-001          clean     fedavg   none       p=0.00 full             dp=0.0                      seed=11  F1=0.8010 (49s)  | elapsed 34m17s  ~ETA 4m38s
+[ 252/285] CIDDS-001          clean     fedavg   none       p=0.00 full             dp=0.0                      seed=22  F1=0.8226 (50s)  | elapsed 34m20s  ~ETA 4m29s
+[ 253/285] CIDDS-001          clean     trustsec none       p=0.00 full             dp=0.0                      seed=11  F1=0.8218 (51s)  | elapsed 34m20s  ~ETA 4m20s
+[ 254/285] CIDDS-001          clean     fedavg   none       p=0.00 full             dp=0.0                      seed=33  F1=0.9052 (48s)  | elapsed 34m22s  ~ETA 4m11s
+[ 255/285] CIDDS-001          clean     trustsec none       p=0.00 full             dp=0.0                      seed=22  F1=0.8108 (48s)  | elapsed 34m22s  ~ETA 4m02s
+[ 256/285] CIDDS-001          clean     trustsec none       p=0.00 full             dp=0.0                      seed=33  F1=0.9032 (50s)  | elapsed 34m31s  ~ETA 3m54s
+[ 257/285] CIDDS-001          clean     fedavg   none       p=0.00 full             dp=0.0                      seed=44  F1=0.8256 (49s)  | elapsed 35m00s  ~ETA 3m48s
+[ 258/285] CIDDS-001          clean     trustsec none       p=0.00 full             dp=0.0                      seed=44  F1=0.8611 (48s)  | elapsed 35m03s  ~ETA 3m40s
+[ 259/285] CIDDS-001          clean     fedavg   none       p=0.00 full             dp=0.0                      seed=55  F1=0.8005 (50s)  | elapsed 35m06s  ~ETA 3m31s
+[ 260/285] CIDDS-001          clean     trustsec none       p=0.00 full             dp=0.0                      seed=55  F1=0.7988 (48s)  | elapsed 35m08s  ~ETA 3m22s
+[ 261/285] CIDDS-001          ablation  trustsec none       p=0.00 no_cosine        dp=0.0                      seed=11  F1=0.8002 (49s)  | elapsed 35m09s  ~ETA 3m13s
+[ 262/285] CIDDS-001          ablation  trustsec none       p=0.00 no_cosine        dp=0.0                      seed=22  F1=0.8474 (49s)  | elapsed 35m11s  ~ETA 3m05s
+[ 263/285] CIDDS-001          ablation  trustsec none       p=0.00 no_cosine        dp=0.0                      seed=33  F1=0.8930 (49s)  | elapsed 35m11s  ~ETA 2m56s
+[ 264/285] CIDDS-001          ablation  trustsec none       p=0.00 no_cosine        dp=0.0                      seed=44  F1=0.8126 (48s)  | elapsed 35m20s  ~ETA 2m48s
+[ 265/285] CIDDS-001          ablation  trustsec none       p=0.00 no_cosine        dp=0.0                      seed=55  F1=0.8174 (49s)  | elapsed 35m49s  ~ETA 2m42s
+[ 266/285] CIDDS-001          ablation  trustsec none       p=0.00 no_divergence    dp=0.0                      seed=11  F1=0.8126 (49s)  | elapsed 35m52s  ~ETA 2m33s
+[ 267/285] CIDDS-001          ablation  trustsec none       p=0.00 no_divergence    dp=0.0                      seed=22  F1=0.8562 (49s)  | elapsed 35m55s  ~ETA 2m25s
+[ 268/285] CIDDS-001          ablation  trustsec none       p=0.00 no_divergence    dp=0.0                      seed=33  F1=0.8782 (48s)  | elapsed 35m56s  ~ETA 2m16s
+[ 269/285] CIDDS-001          ablation  trustsec none       p=0.00 no_divergence    dp=0.0                      seed=44  F1=0.8323 (48s)  | elapsed 35m56s  ~ETA 2m08s
+[ 270/285] CIDDS-001          ablation  trustsec none       p=0.00 no_divergence    dp=0.0                      seed=55  F1=0.7911 (48s)  | elapsed 35m59s  ~ETA 1m59s
+[ 271/285] CIDDS-001          ablation  trustsec none       p=0.00 no_loss_variance dp=0.0                      seed=11  F1=0.8112 (49s)  | elapsed 36m00s  ~ETA 1m51s
+[ 272/285] CIDDS-001          ablation  trustsec none       p=0.00 no_loss_variance dp=0.0                      seed=22  F1=0.8358 (50s)  | elapsed 36m10s  ~ETA 1m43s
+[ 273/285] CIDDS-001          ablation  trustsec none       p=0.00 no_loss_variance dp=0.0                      seed=33  F1=0.8819 (49s)  | elapsed 36m38s  ~ETA 1m36s
+[ 274/285] CIDDS-001          ablation  trustsec none       p=0.00 no_loss_variance dp=0.0                      seed=44  F1=0.8476 (49s)  | elapsed 36m41s  ~ETA 1m28s
+[ 275/285] CIDDS-001          ablation  trustsec none       p=0.00 no_loss_variance dp=0.0                      seed=55  F1=0.8136 (48s)  | elapsed 36m44s  ~ETA 1m20s
+[ 276/285] CIDDS-001          dp        trustsec none       p=0.00 full             dp=0.5                      seed=11  F1=0.0357 (49s)  | elapsed 36m44s  ~ETA 1m11s
+[ 277/285] CIDDS-001          dp        trustsec none       p=0.00 full             dp=0.5                      seed=22  F1=0.0836 (49s)  | elapsed 36m45s  ~ETA 1m03s
+[ 278/285] CIDDS-001          dp        trustsec none       p=0.00 full             dp=0.5                      seed=33  F1=0.0314 (48s)  | elapsed 36m47s  ~ETA 0m55s
+[ 279/285] CIDDS-001          dp        trustsec none       p=0.00 full             dp=0.5                      seed=44  F1=0.0147 (49s)  | elapsed 36m49s  ~ETA 0m47s
+[ 280/285] CIDDS-001          dp        trustsec none       p=0.00 full             dp=0.5                      seed=55  F1=0.0113 (48s)  | elapsed 36m58s  ~ETA 0m39s
+[ 281/285] CIDDS-001          dp        trustsec none       p=0.00 full             dp=1.0                      seed=11  F1=0.0281 (41s)  | elapsed 37m19s  ~ETA 0m31s
+[ 282/285] CIDDS-001          dp        trustsec none       p=0.00 full             dp=1.0                      seed=22  F1=0.0478 (39s)  | elapsed 37m20s  ~ETA 0m23s
+[ 283/285] CIDDS-001          dp        trustsec none       p=0.00 full             dp=1.0                      seed=55  F1=0.0000 (39s)  | elapsed 37m24s  ~ETA 0m15s
+[ 284/285] CIDDS-001          dp        trustsec none       p=0.00 full             dp=1.0                      seed=44  F1=0.0045 (42s)  | elapsed 37m26s  ~ETA 0m07s
+[ 285/285] CIDDS-001          dp        trustsec none       p=0.00 full             dp=1.0                      seed=33  F1=0.0303 (43s)  | elapsed 37m26s  ~ETA 0m00s
+
+Node finished 285/285 trials in 37m28s.
+
+MERGING 285 trial results (sum of trial times 4h57m).
+Paired seed significance (TrustSec-FL vs FedAvg):
+       Dataset      Attack  RequestedMaliciousFraction Ablation  DPSigma  N_paired_seeds  FedAvg_F1_mean  TrustSec_F1_mean  Mean_paired_delta  Wilcoxon_stat  p_value
+0    CIDDS-001    additive                         0.1     full      0.0               5        0.737759          0.808443           0.070684            1.0   0.1250
+1    CIDDS-001    additive                         0.2     full      0.0               5        0.751618          0.812181           0.060563            3.0   0.3125
+2    CIDDS-001    additive                         0.3     full      0.0               5        0.755280          0.787629           0.032349            4.0   0.4375
+3    CIDDS-001  label_flip                         0.1     full      0.0               5        0.773364          0.807201           0.033838            1.0   0.1250
+4    CIDDS-001  label_flip                         0.2     full      0.0               5        0.757551          0.812472           0.054921            0.0   0.0625
+5    CIDDS-001  label_flip                         0.3     full      0.0               5        0.765534          0.802682           0.037148            0.0   0.0625
+6    CIDDS-001        none                         0.0     full      0.0               5        0.830970          0.839136           0.008166            6.0   0.8125
+7   NF-ToN-IoT    additive                         0.1     full      0.0               5        0.904380          0.919721           0.015341            0.0   0.0625
+8   NF-ToN-IoT    additive                         0.2     full      0.0               5        0.897750          0.919415           0.021665            0.0   0.0625
+9   NF-ToN-IoT    additive                         0.3     full      0.0               5        0.878927          0.919584           0.040657            0.0   0.0625
+10  NF-ToN-IoT  label_flip                         0.1     full      0.0               5        0.915660          0.918032           0.002372            0.0   0.1250
+11  NF-ToN-IoT  label_flip                         0.2     full      0.0               5        0.912558          0.918938           0.006380            0.0   0.0625
+12  NF-ToN-IoT  label_flip                         0.3     full      0.0               5        0.901625          0.918227           0.016601            0.0   0.0625
+13  NF-ToN-IoT        none                         0.0     full      0.0               5        0.917487          0.919951           0.002464            1.0   0.1250
+14   UNSW-NB15    additive                         0.1     full      0.0               5        0.678903          0.700921           0.022017            0.0   0.0625
+15   UNSW-NB15    additive                         0.2     full      0.0               5        0.685042          0.698176           0.013134            4.0   0.4375
+16   UNSW-NB15    additive                         0.3     full      0.0               5        0.684614          0.684878           0.000264            7.0   1.0000
+17   UNSW-NB15  label_flip                         0.1     full      0.0               5        0.685371          0.698826           0.013455            3.0   0.3125
+18   UNSW-NB15  label_flip                         0.2     full      0.0               5        0.678966          0.685124           0.006158            4.0   0.8750
+19   UNSW-NB15  label_flip                         0.3     full      0.0               5        0.678563          0.678175          -0.000388            7.0   1.0000
+20   UNSW-NB15        none                         0.0     full      0.0               5        0.678605          0.688781           0.010175            2.0   0.1875
+     Method  Clients  Rounds  ModelParameters  BytesPerModel  ClientUploadBytes  ServerBroadcastBytes  TrustMetadataBytes  TotalEstimatedBytes                                                                                                                                                        Assumption
+0    fedavg        6      10             9857          39428            2365680               2365680                   0              4731360  FP32 full-model upload and broadcast; excludes protocol headers, compression, retries, and transport overhead. Parameter count uses representative input_dim=11.
+1  trustsec        6      10             9857          39428            2365680               2365680                 480              4731840  FP32 full-model upload and broadcast; excludes protocol headers, compression, retries, and transport overhead. Parameter count uses representative input_dim=11.
+
+COMPLETE. Results: /home/researcher2/TrustSecureFL/trustsec_results_parallel
+Outputs include main metrics, ablation, DP-style noise, FGSM, cross-dataset, communication, client trust and loss diagnostics.
+
+Mean ± std of final-round metrics:
+                                                                                    Accuracy           Precision              Recall                  F1             ROC_AUC              PR_AUC           BalancedAccuracy          
+                                                                                        mean       std      mean       std      mean       std      mean       std      mean       std      mean       std             mean       std
+Dataset    Method   Attack     RequestedMaliciousFraction Ablation         DPSigma                                                                                                                                                   
+CIDDS-001  fedavg   additive   0.1                        full             0.0      0.648661  0.130893  0.613098  0.118899  0.951795  0.046125  0.737759  0.068493  0.754482  0.369297  0.809137  0.273493         0.648661  0.130893
+                               0.2                        full             0.0      0.700171  0.193962  0.741912  0.224308  0.853219  0.199321  0.751618  0.120051  0.772088  0.200382  0.768764  0.215874         0.700171  0.193962
+                               0.3                        full             0.0      0.675442  0.149476  0.645385  0.158721  0.946667  0.050185  0.755280  0.086568  0.755390  0.367200  0.807310  0.271187         0.675442  0.149476
+                    label_flip 0.1                        full             0.0      0.723704  0.026004  0.657749  0.030280  0.940741  0.028057  0.773364  0.012188  0.931458  0.005223  0.941917  0.005378         0.723704  0.026004
+                               0.2                        full             0.0      0.692023  0.047593  0.629485  0.047449  0.956581  0.036272  0.757551  0.023778  0.930477  0.005128  0.938961  0.006247         0.692023  0.047593
+                               0.3                        full             0.0      0.712934  0.026836  0.649221  0.029602  0.935157  0.028585  0.765534  0.011318  0.928183  0.002225  0.938860  0.003030         0.712934  0.026836
+                    none       0.0                        full             0.0      0.809117  0.059582  0.764173  0.098056  0.920798  0.037325  0.830970  0.043099  0.937911  0.004512  0.946764  0.002448         0.809117  0.059582
+           trustsec additive   0.1                        full             0.0      0.781197  0.049855  0.727803  0.066091  0.914416  0.028130  0.808443  0.033478  0.929657  0.004541  0.939988  0.003888         0.781197  0.049855
+                               0.2                        full             0.0      0.790484  0.036338  0.740648  0.045712  0.901197  0.011350  0.812181  0.023991  0.927948  0.002730  0.939878  0.004166         0.790484  0.036338
+                               0.3                        full             0.0      0.738575  0.140456  0.703769  0.130528  0.917379  0.046968  0.787629  0.075083  0.760512  0.373229  0.816379  0.271542         0.738575  0.140456
+                    label_flip 0.1                        full             0.0      0.783134  0.023013  0.728521  0.030899  0.906097  0.014162  0.807201  0.015530  0.931190  0.004919  0.941976  0.004083         0.783134  0.023013
+                               0.2                        full             0.0      0.790598  0.028610  0.738426  0.038042  0.904387  0.011377  0.812472  0.020576  0.931643  0.004786  0.942482  0.005224         0.790598  0.028610
+                               0.3                        full             0.0      0.774245  0.027634  0.715880  0.035809  0.915442  0.018528  0.802682  0.016170  0.931839  0.004030  0.942230  0.004545         0.774245  0.027634
+                    none       0.0                        full             0.0      0.825983  0.054347  0.794617  0.087055  0.894245  0.010534  0.839136  0.042776  0.938217  0.003830  0.947431  0.002860         0.825983  0.054347
+                                                                           0.5      0.508262  0.006351  0.952778  0.064848  0.018234  0.015305  0.035348  0.028909  0.525230  0.044806  0.523201  0.039529         0.508262  0.006351
+                                                                           1.0      0.505470  0.004782  0.786957  0.440828  0.011282  0.010108  0.022138  0.019733  0.505415  0.004696  0.505321  0.004558         0.505470  0.004782
+                                                          no_cosine        0.0      0.817607  0.049720  0.776688  0.076688  0.905869  0.020550  0.834118  0.037190  0.938191  0.005157  0.947556  0.004341         0.817607  0.049720
+                                                          no_divergence    0.0      0.817892  0.048287  0.776786  0.069920  0.905071  0.019401  0.834087  0.034459  0.939585  0.003166  0.947214  0.003508         0.817892  0.048287
+                                                          no_loss_variance 0.0      0.824444  0.038291  0.785137  0.059061  0.901425  0.014096  0.838012  0.028903  0.938175  0.002551  0.947624  0.003232         0.824444  0.038291
+NF-ToN-IoT fedavg   additive   0.1                        full             0.0      0.893867  0.025473  0.826313  0.033312  0.999467  0.000183  0.904380  0.020320  0.882689  0.050744  0.826654  0.033529         0.893867  0.025473
+                               0.2                        full             0.0      0.885667  0.026235  0.815304  0.034218  0.999533  0.000183  0.897750  0.020901  0.875671  0.046201  0.815503  0.034582         0.885667  0.026235
+                               0.3                        full             0.0      0.861667  0.030310  0.784916  0.037168  0.999533  0.000183  0.878927  0.023310  0.837552  0.055642  0.784719  0.037168         0.861667  0.030310
+                    label_flip 0.1                        full             0.0      0.907933  0.001294  0.844775  0.001945  0.999533  0.000183  0.915660  0.001074  0.920304  0.021899  0.866993  0.039481         0.907933  0.001294
+                               0.2                        full             0.0      0.904200  0.005620  0.839536  0.008080  0.999533  0.000298  0.912558  0.004707  0.914231  0.025279  0.858466  0.046195         0.904200  0.005620
+                               0.3                        full             0.0      0.890600  0.021925  0.821557  0.028543  0.999533  0.000298  0.901625  0.017406  0.901686  0.038423  0.841347  0.059344         0.890600  0.021925
+                    none       0.0                        full             0.0      0.910100  0.003297  0.847899  0.004834  0.999533  0.000183  0.917487  0.002764  0.913700  0.006558  0.854139  0.010932         0.910100  0.003297
+           trustsec additive   0.1                        full             0.0      0.912767  0.003881  0.851920  0.005656  0.999267  0.000365  0.919721  0.003279  0.916420  0.007476  0.859149  0.013513         0.912767  0.003881
+                               0.2                        full             0.0      0.912400  0.003794  0.851346  0.005485  0.999333  0.000333  0.919415  0.003208  0.915497  0.005820  0.856661  0.010166         0.912400  0.003794
+                               0.3                        full             0.0      0.912600  0.003664  0.851634  0.005301  0.999333  0.000333  0.919584  0.003099  0.914300  0.005207  0.854192  0.008472         0.912600  0.003664
+                    label_flip 0.1                        full             0.0      0.910767  0.002835  0.848973  0.004244  0.999333  0.000333  0.918032  0.002372  0.917932  0.014319  0.861891  0.026287         0.910767  0.002835
+                               0.2                        full             0.0      0.911833  0.002923  0.850475  0.004295  0.999400  0.000279  0.918938  0.002456  0.914786  0.008276  0.856290  0.014683         0.911833  0.002923
+                               0.3                        full             0.0      0.911000  0.002186  0.849301  0.003139  0.999333  0.000236  0.918227  0.001843  0.922414  0.021552  0.869958  0.039306         0.911000  0.002186
+                    none       0.0                        full             0.0      0.913033  0.003696  0.852264  0.005343  0.999333  0.000333  0.919951  0.003132  0.913676  0.004462  0.853169  0.006718         0.913033  0.003696
+                                                                           0.5      0.688700  0.165298  0.670247  0.380472  0.499667  0.470568  0.505328  0.380249  0.690521  0.164687  0.654938  0.127179         0.688700  0.165298
+                                                                           1.0      0.690133  0.167679  0.653664  0.376421  0.550800  0.501189  0.507396  0.436270  0.690162  0.167701  0.647260  0.129011         0.690133  0.167679
+                                                          no_cosine        0.0      0.911300  0.002548  0.849699  0.003721  0.999400  0.000365  0.918486  0.002143  0.913187  0.005261  0.852679  0.008578         0.911300  0.002548
+                                                          no_divergence    0.0      0.910033  0.007998  0.847948  0.011568  0.999467  0.000380  0.917459  0.006715  0.911122  0.007636  0.849449  0.011051         0.910033  0.007998
+                                                          no_loss_variance 0.0      0.913033  0.004039  0.852310  0.005904  0.999267  0.000279  0.919948  0.003412  0.914183  0.005365  0.854058  0.008270         0.913033  0.004039
+UNSW-NB15  fedavg   additive   0.1                        full             0.0      0.528500  0.002640  0.514717  0.001392  0.996900  0.001636  0.678903  0.001422  0.538465  0.003574  0.524885  0.002307         0.528500  0.002640
+                               0.2                        full             0.0      0.541250  0.029978  0.522008  0.017068  0.996700  0.000908  0.685042  0.014610  0.550026  0.030178  0.531648  0.017248         0.541250  0.029978
+                               0.3                        full             0.0      0.540300  0.028303  0.521446  0.016065  0.996900  0.001884  0.684614  0.013634  0.549620  0.027956  0.531185  0.015816         0.540300  0.028303
+                    label_flip 0.1                        full             0.0      0.542000  0.028456  0.522376  0.016187  0.996700  0.001605  0.685371  0.013873  0.552278  0.029032  0.532703  0.016740         0.542000  0.028456
+                               0.2                        full             0.0      0.528350  0.003070  0.514630  0.001625  0.997500  0.002151  0.678966  0.001585  0.538850  0.004123  0.525151  0.002632         0.528350  0.003070
+                               0.3                        full             0.0      0.528000  0.003410  0.514459  0.001781  0.996400  0.002275  0.678563  0.002037  0.533152  0.009662  0.523549  0.002395         0.528000  0.003410
+                    none       0.0                        full             0.0      0.527900  0.003060  0.514402  0.001635  0.996800  0.000671  0.678605  0.001366  0.538321  0.004241  0.525132  0.002967         0.527900  0.003060
+           trustsec additive   0.1                        full             0.0      0.573800  0.041714  0.540914  0.024441  0.996500  0.002739  0.700921  0.020107  0.583461  0.039973  0.550852  0.022955         0.573800  0.041714
+                               0.2                        full             0.0      0.568450  0.037743  0.537606  0.021596  0.996400  0.001981  0.698176  0.018047  0.578281  0.037321  0.547660  0.021504         0.568450  0.037743
+                               0.3                        full             0.0      0.540750  0.030054  0.521750  0.017144  0.997000  0.002475  0.684878  0.014370  0.552054  0.028785  0.532798  0.016421         0.540750  0.030054
+                    label_flip 0.1                        full             0.0      0.569850  0.039457  0.538467  0.022585  0.996100  0.001475  0.698826  0.019237  0.579657  0.040354  0.548702  0.023590         0.569850  0.039457
+                               0.2                        full             0.0      0.541100  0.029659  0.521923  0.016931  0.997400  0.002191  0.685124  0.014144  0.550421  0.029173  0.532617  0.016337         0.541100  0.029659
+                               0.3                        full             0.0      0.526400  0.003291  0.513590  0.001742  0.998000  0.002525  0.678175  0.001635  0.535986  0.003695  0.523361  0.002313         0.526400  0.003291
+                    none       0.0                        full             0.0      0.547750  0.045870  0.526186  0.027194  0.998200  0.001440  0.688781  0.022605  0.558664  0.046689  0.537756  0.028231         0.547750  0.045870
+                                                                           0.5      0.651300  0.147363  0.575018  0.379719  0.403000  0.343354  0.457469  0.375153  0.651411  0.147476  0.628387  0.123819         0.651300  0.147363
+                                                                           1.0      0.580650  0.124811  0.578855  0.394969  0.275200  0.341460  0.304754  0.360256  0.580650  0.124811  0.563946  0.097534         0.580650  0.124811
+                                                          no_cosine        0.0      0.553250  0.036074  0.528805  0.020449  0.997600  0.002162  0.691034  0.017586  0.563504  0.032521  0.539854  0.018586         0.553250  0.036074
+                                                          no_divergence    0.0      0.527750  0.001820  0.514317  0.000972  0.997000  0.000354  0.678578  0.000766  0.537176  0.005380  0.525683  0.002826         0.527750  0.001820
+                                                          no_loss_variance 0.0      0.531850  0.009498  0.516520  0.005111  0.997900  0.001517  0.680694  0.004695  0.551682  0.029662  0.533023  0.017392         0.531850  0.009498
+
+Dataset row targets:
+      Dataset                            file   rows  features  TargetPerClass  UsedPerClass  TargetMet
+0   CIDDS-001     cidds-001-openstack.parquet  17548        11           10000          8774      False
+1  NF-ToN-IoT              NF-ToN-IoT.parquet  30000        10           15000         15000       True
+2   UNSW-NB15  UNSW_NB15_training-set.parquet  20000        31           10000         10000       True
+
+Figures written to: /home/researcher2/TrustSecureFL/trustsec_results_parallel/figures

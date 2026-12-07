@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "TrustSec-FL: Adaptive Multi-Factor Zero-Trust Aggregation for Robust Federated Intrusion Detection under Adversarial Client Conditions"
+type: software
+version: 1.0.0
+authors:
+  - family-names: Alshammari
+    given-names: Naif S.
+    affiliation: "Majmaah University, Saudi Arabia"
+  - family-names: Mishra
+    given-names: Shailendra
+    affiliation: "Majmaah University, Saudi Arabia"
+repository-code: "https://github.com/HiddenLogicX/ZT-TrustFed"
+# After Zenodo publishes the release, add:  doi: 10.5281/zenodo.XXXXXXX   (use the real DOI only)
+keywords: [federated learning, zero trust, intrusion detection, Byzantine robustness]
